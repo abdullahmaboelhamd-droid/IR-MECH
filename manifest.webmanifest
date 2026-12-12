@@ -1,13 +1,13 @@
 {
-  "name": "IR Mech",
-  "short_name": "IR Mech",
-  "description": "Send finished works - IR requests (Mechanical Technical Office)",
+  "name": "SouthMech",
+  "short_name": "SouthMech",
+  "description": "IR requests, open work and progress (Mechanical Technical Office)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f6f4",
-  "theme_color": "#14532d",
+  "background_color": "#ffffff",
+  "theme_color": "#0b3540",
   "icons": [
     {
       "src": "icon-192.png",

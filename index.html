@@ -3,123 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14532d">
-<title>IR_Mech</title>
+<meta name="theme-color" content="#0b3540">
+<title>SouthMech</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap">
 <style>
   :root{
-    --bg:#f3f6f4; --card:#ffffff; --ink:#15211a; --muted:#66756c; --line:#e2e8e4;
-    --brand:#15803d; --brand2:#0f5f2e; --brandSoft:#e7f5ec; --accent:#f59e0b;
-    --ok:#15803d; --warn:#b45309; --err:#b91c1c; --wait:#6b7280;
-    --shadow:0 1px 2px rgba(16,40,24,.06),0 6px 20px rgba(16,40,24,.07);
-    --r:18px;
+    --bg:#ffffff; --card:#ffffff; --soft:#f2f5f4; --ink:#0f252c; --muted:#56696f; --line:#dbe3e3;
+    --brand:#0b4250; --on:#ffffff; --brandSoft:#e3eef0; --head:#0b3540; --accent:#d9531e; --water:#1677c8; --air:#16867f; --wall:#7b6a58;
+    --ok:#1b8054; --err:#c0322b; --r:14px;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#0d1511; --card:#16211b; --ink:#e7efe9; --muted:#93a39a; --line:#26342c;
-      --brand:#22c55e; --brand2:#16a34a; --brandSoft:#163222; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
+    :root{ --bg:#0c1c21; --card:#0c1c21; --soft:#152d34; --ink:#eaf2f2; --muted:#9db1b5; --line:#254048;
+      --brand:#8fd0dc; --on:#08262e; --brandSoft:#1b3d46; --head:#08262e; --accent:#f27a45; --water:#57a8ea; --air:#4bbdb4; --wall:#b7a38e; --ok:#5cc795; --err:#f0827b; }
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif}
-  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-  button{font:inherit;color:inherit}
-  header{position:relative;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 26px;
-    background:radial-gradient(120% 140% at 100% 0%,#22c55e 0%,#15803d 45%,#0b3d20 100%);
-    border-radius:0 0 26px 26px;box-shadow:0 10px 30px rgba(11,61,32,.25);overflow:hidden}
-  header::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
-    background:rgba(255,255,255,.08)}
-  header h1{margin:0;font-size:26px;letter-spacing:.3px}
-  header p{margin:6px 0 0;opacity:.9;font-size:13.5px;line-height:1.45;max-width:520px}
-  .owner{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:rgba(255,255,255,.14);
-    padding:7px 12px 7px 7px;border-radius:999px;backdrop-filter:blur(4px)}
-  .owner .av{width:30px;height:30px;border-radius:50%;background:#fff;color:#15803d;display:grid;place-items:center;font-weight:800;font-size:13px}
-  .owner b{display:block;font-size:13px}.owner small{display:block;font-size:11px;opacity:.85}
-  .net{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top));font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18)}
-  main{padding:14px 14px 0;max-width:720px;margin:0 auto}
-  .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:14px;animation:up .35s ease both}
-  @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .step{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-  .num{width:28px;height:28px;border-radius:50%;background:var(--brandSoft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
-  .step h2{margin:0;font-size:15.5px;letter-spacing:.3px}
-  .step .req{color:var(--err);margin-left:2px}
-  .hint{color:var(--muted);font-size:12.5px;margin:-4px 0 10px}
-  .row{display:flex;gap:8px}
-  input[type=text],input[type=url],input[type=password]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:13px;
-    border:1.5px solid var(--line);background:transparent;color:var(--ink);outline:none;transition:border .2s}
-  input:focus{border-color:var(--brand)}
-  .btn{border:0;border-radius:13px;padding:12px 16px;font-weight:700;background:var(--brand);color:#fff;cursor:pointer;transition:transform .1s, filter .2s}
-  .btn:active{transform:scale(.97)} .btn.ghost{background:var(--brandSoft);color:var(--brand)}
-  .btn.block{width:100%;padding:16px;font-size:16px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Alexandria,"Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip}
+  button{font:inherit;color:inherit} h1,h2,p{margin:0}
+  :focus-visible{outline:3px solid var(--water);outline-offset:2px}
+  .top-bar{background:var(--head);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 0;position:sticky;top:0;z-index:6}
+  .top-in{max-width:720px;margin:0 auto}
+  .id{display:flex;align-items:center;gap:11px;padding-bottom:11px}
+  .id svg.logo{width:38px;height:38px;flex:none}
+  .id h1{font-size:20px;font-weight:600;line-height:1.1;flex:1}
+  .net{font-size:14px} .net.off{color:#ffc2a6}
+  .gear{border:0;background:none;width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;color:#fff;cursor:pointer;border-radius:12px}
+  .gear svg{width:24px;height:24px} .gear.on{background:rgba(255,255,255,.16)}
+  .tabs{display:none;gap:4px} .tabs.on{display:flex}
+  .tabs button{flex:1;border:0;background:none;color:#c5d9dd;min-height:46px;padding:8px 4px 10px;font-size:15px;cursor:pointer;border-bottom:4px solid transparent;white-space:nowrap}
+  .tabs button.on{color:#fff;font-weight:600;border-color:var(--accent)}
+  .tabs i,.badge i{background:var(--accent);color:#fff;font-style:normal;font-size:12px;line-height:18px;font-weight:600;border-radius:999px;padding:0 7px;margin-left:5px}
+  main{padding:0 16px;max-width:720px;margin:0 auto}
+  .page{display:none;padding-top:18px}.page.on{display:block}
+  .card{padding:0 0 22px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+  .step{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .num{width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+  .step h2,.h h2{font-size:18px;font-weight:600;line-height:1.3} .step .req{color:var(--accent);margin-left:3px}
+  .hint{color:var(--muted);font-size:14px;margin:0 0 12px} .row{display:flex;gap:8px}
+  input[type=text],input[type=url],input[type=password]{width:100%;font:inherit;font-size:16px;min-height:50px;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);outline:none}
+  input:focus{border-color:var(--water)} input::placeholder{color:var(--muted)}
+  .btn{border:0;border-radius:10px;min-height:48px;padding:11px 18px;font-weight:600;background:var(--brand);color:var(--on);cursor:pointer}
+  .row>.btn:not([style]),.sum .btn,.h .btn{flex:none} .btn:active{filter:brightness(1.15)} .btn.ghost{background:var(--brandSoft);color:var(--brand)} .btn.go{background:#d9531e;color:#fff}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);
-    background:var(--card);font-size:14px;cursor:pointer;transition:all .18s;user-select:none}
-  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(21,128,61,.25)}
-  .chip .x{opacity:.8;font-weight:700}
-  .villa{background:var(--brandSoft);border-color:transparent;color:var(--brand);font-weight:700}
-  .search{margin-bottom:10px}
-  .grp{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:14px 2px 8px}
-  .item{border:1.5px solid var(--line);border-radius:14px;padding:12px 12px;margin-bottom:8px;cursor:pointer;transition:all .18s;background:var(--card)}
-  .item .t{display:flex;align-items:center;gap:10px;font-size:14.5px}
-  .tick{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;display:grid;place-items:center;transition:all .18s}
-  .item.on{border-color:var(--brand);background:var(--brandSoft)}
-  .item.on .tick{background:var(--brand);border-color:var(--brand)}
-  .item.on .tick::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-  .floors{display:none;margin:10px 0 2px 32px}
-  .item.on .floors{display:flex}
-  .floors .chip{padding:6px 11px;font-size:13px}
-  .floors .need{font-size:12px;color:var(--err);align-self:center}
-  .tag{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
-  .rtl{direction:rtl}
-  .sum{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .big{font-size:30px;font-weight:800;color:var(--brand);line-height:1}
-  .preview{max-height:38vh;overflow:auto;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
-  .preview div{font-size:13px;padding:5px 0;border-bottom:1px solid var(--line);display:flex;gap:8px}
-  .preview b{min-width:58px;color:var(--brand)}
-  nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);box-shadow:0 -6px 24px rgba(0,0,0,.08);
-    display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}
-  nav button{flex:1;border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);cursor:pointer}
-  nav button svg{width:24px;height:24px}
-  nav button.on{color:var(--brand);font-weight:700}
-  .badge{position:relative}.badge i{position:absolute;top:-4px;right:-10px;background:var(--accent);color:#fff;font-style:normal;font-size:10px;border-radius:999px;padding:1px 5px}
-  .page{display:none}.page.on{display:block}
-  .h{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px}
-  .h h2{margin:0;font-size:18px}
-  .hist{padding:12px 14px;margin-bottom:10px;animation:none}
-  .hist .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-  .st{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
-  .st.ok{background:#dcfce7;color:#166534}.st.warn{background:#fef3c7;color:#92400e}.st.err{background:#fee2e2;color:#991b1b}.st.wait{background:#eef0f2;color:#4b5563}
-  @media (prefers-color-scheme: dark){.st.ok{background:#14361f;color:#86efac}.st.warn{background:#3a2a0b;color:#fcd34d}.st.err{background:#3b1414;color:#fca5a5}.st.wait{background:#252b29;color:#cbd5d0}}
-  .hist .ty{font-size:13.5px;margin:6px 0 4px}.hist .meta{font-size:12px;color:var(--muted)}
-  .empty{text-align:center;color:var(--muted);padding:40px 10px}
-  label.f{display:block;font-size:13px;font-weight:700;margin:12px 2px 6px}
-  .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;
-    background:#0f2a1a;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;transition:all .3s;z-index:9;max-width:90vw;text-align:center}
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:15px;cursor:pointer;user-select:none}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:var(--on);font-weight:500} .chip .x{padding:4px;font-weight:600}
+  .villa{background:var(--brandSoft);border-color:transparent;color:var(--brand);font-weight:600} .villa.bad{background:#fbe3e1;color:#8f1f19}
+  .search{margin-bottom:6px}
+  .grp{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin:20px 0 4px;--c:var(--brand)}
+  .grp::before{content:"";width:24px;height:10px;background:var(--c);border-radius:2px;box-shadow:inset 4px 0 0 rgba(0,0,0,.28),inset -4px 0 0 rgba(0,0,0,.28)}
+  [data-g^=Dr]{--c:var(--accent)}[data-g^=Wa]{--c:var(--water)}[data-g^=HV]{--c:var(--air)}[data-g^=Bu]{--c:var(--wall)}
+  .item{border-bottom:1px solid var(--line);cursor:pointer} .item .t{display:flex;align-items:center;gap:12px;font-size:15.5px;min-height:52px;padding:8px 0}
+  .tick{width:24px;height:24px;border-radius:6px;border:2px solid var(--muted);flex:none;display:grid;place-items:center}
+  .item.on .t{font-weight:500} .item.on .tick{background:var(--brand);border-color:var(--brand)}
+  .item.on .tick::after{content:"";width:6px;height:11px;border:solid var(--on);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .floors{display:none;margin:0 0 14px 36px} .item.on .floors{display:flex} .floors .need{font-size:14px;color:var(--err);align-self:center}
+  .tag{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap} .rtl{direction:rtl}
+  .sum{display:flex;align-items:center;justify-content:space-between;gap:12px} .big{font-size:32px;font-weight:600;line-height:1.05}
+  .sticky{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));z-index:4;background:var(--card);margin:0 -16px;padding:12px 16px;border:0;border-top:2px solid var(--brand)}
+  .preview{max-height:38vh;overflow:auto;margin-top:10px;border-top:1px solid var(--line)}
+  .preview div{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:8px} .preview b{min-width:64px;font-weight:600}
+  nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+  nav button{flex:1;max-width:220px;border:0;background:none;min-height:56px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--muted);cursor:pointer}
+  nav svg{width:26px;height:26px} nav button.on{color:var(--brand);font-weight:600} nav button.on svg{color:var(--accent)}
+  .badge{position:relative;display:block;height:26px}.badge i{position:absolute;top:-5px;left:17px}
+  .h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+  .hist{padding:0 0 16px;margin-bottom:16px} .hist .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start} .hist .top b{font-size:17px;font-weight:600;white-space:nowrap}
+  .flag{border:0;background:var(--brandSoft);border-radius:var(--r);padding:14px}
+  .st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:7px;overflow-wrap:anywhere}
+  .st.ok{background:#dcf1e6;color:#0f5c3a}.st.warn{background:#ffe9c7;color:#7a4300}.st.err{background:#fbe3e1;color:#8f1f19}.st.wait{background:#e6ecec;color:#41545a}
+  .hist .ty{font-size:15px;margin:6px 0 4px}.hist .meta,.small{font-size:13.5px;color:var(--muted)} .empty{text-align:center;color:var(--muted);padding:44px 10px}
+  label.f{display:block;font-size:15px;font-weight:600;margin:16px 0 6px}
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;background:#0f252c;color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;transition:all .25s;z-index:9;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%)}
-  .spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block;vertical-align:-4px;margin-right:8px}
-  @keyframes sp{to{transform:rotate(360deg)}}
-  .done{text-align:center;padding:26px 10px}
-  .done .ck{width:74px;height:74px;border-radius:50%;background:var(--brand);margin:0 auto 14px;display:grid;place-items:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
-  .done .ck::after{content:"";width:18px;height:34px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg) translate(-3px,-4px)}
-  @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
-  .small{font-size:12px;color:var(--muted)}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;animation:fade .2s}
-  .modal .sheet{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:up .3s ease}
-  @keyframes fade{from{opacity:0}}
-  /* open work */
-  body.slim header{padding-bottom:16px;border-radius:0 0 20px 20px} body.slim header p,body.slim .owner{display:none}
-  .ow{padding:4px 14px;animation:none}
-  .ow .ln{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)} .ow .ln:last-child{border:0}
-  .ow .ln>span{flex:1;font-size:14.5px;line-height:1.35}
-  .pill{border:1.5px solid var(--line);background:none;border-radius:13px;min-width:62px;min-height:46px;padding:5px 8px;cursor:pointer;text-align:center;flex:none}
-  .pill b{display:block;font-size:17px;line-height:1.15;color:var(--brand)} .pill small{font-size:10.5px;color:var(--muted)}
-  .pill:active{background:var(--brandSoft)} .pill:disabled{opacity:.4}
-  .owHead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -14px 10px;padding:10px 14px;border-bottom:1px solid var(--line)}
-  .owHead .back{border:0;background:none;color:var(--brand);font-weight:700;padding:8px 10px 8px 0;font-size:14.5px;cursor:pointer}
-  .owHead h2{margin:2px 0 0;font-size:18px;line-height:1.3}
-  .seg{display:flex;gap:8px;margin-top:10px} .seg button{flex:1;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14px;cursor:pointer}
-  .seg button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
-  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
-  .vgrid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center}
-  .vgrid b{display:block;font-size:17px;white-space:nowrap} .vgrid small{font-size:10.5px;color:var(--muted)} .vgrid .two{grid-column:span 2}
-  .sticky{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4}
+  .spin{width:18px;height:18px;border:2.5px solid;border-radius:50%;animation:sp .8s linear infinite;display:inline-block;vertical-align:-4px;margin-right:8px} @keyframes sp{to{transform:rotate(360deg)}}
+  .done{text-align:center;padding:18px 10px} .done .ck{width:64px;height:64px;border-radius:50%;background:var(--ok);margin:0 auto 12px;display:grid;place-items:center}
+  .done .ck::after{content:"";width:16px;height:30px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg) translate(-3px,-4px)}
+  .modal{position:fixed;inset:0;background:rgba(4,20,25,.6);z-index:20;display:flex;align-items:flex-end} .modal .sheet{background:var(--card);width:100%;max-width:720px;margin:0 auto;border-radius:18px 18px 0 0;padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
+  .ow{padding:0;margin:0;border:0} .ow .ln{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)} .ow .ln>span{flex:1;font-size:15.5px;line-height:1.35}
+  .pill{border:0;background:var(--soft);border-radius:10px;width:66px;min-height:54px;padding:5px 4px;cursor:pointer;text-align:center;flex:none}
+  .pill b{display:block;font-size:20px;font-weight:600;line-height:1.15} .pill small{font-size:13px;color:var(--muted)} .pill:active{background:var(--brandSoft)} .pill:disabled{background:none;color:var(--muted);cursor:default} .pill:disabled b{font-weight:400}
+  .owHead{position:sticky;top:calc(67px + env(safe-area-inset-top));z-index:3;background:var(--bg);margin:-18px -16px 14px;padding:8px 16px 12px;border-bottom:1px solid var(--line)}
+  .owHead .back{border:0;background:none;color:var(--water);font-weight:600;min-height:44px;padding:0 12px 0 0;cursor:pointer} .owHead h2{font-size:20px;font-weight:600;line-height:1.25}
+  .seg{display:flex;background:var(--soft);border-radius:11px;padding:4px;margin-top:12px} .seg button{flex:1;min-height:44px;border:0;border-radius:8px;background:none;font-size:15px;cursor:pointer;color:var(--muted)}
+  .seg button.on{background:var(--brand);color:var(--on);font-weight:600}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px} .vgrid div{background:var(--soft);border-radius:10px;padding:10px 4px;text-align:center}
+  .vgrid b{display:block;font-size:19px;font-weight:600;line-height:1.2;white-space:nowrap} .vgrid small{font-size:13px;color:var(--muted)} .vgrid .two{grid-column:span 2}
+  /* progress */
+  .fig{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:6px} .fig b{display:block;font-size:46px;font-weight:600;line-height:1.05;letter-spacing:-.02em;white-space:nowrap} .fig b small{font-size:20px;letter-spacing:0}
+  .fig .r{text-align:right} .fig .r b{font-size:30px;color:var(--accent)} .fig span{font-size:14.5px;color:var(--muted)}
+  .house{display:block;width:100%;height:auto;margin:14px 0 4px} .house g{cursor:pointer} .house text{font-family:inherit;fill:var(--ink)} .house .lv{fill:var(--soft)} .house .sel .lv{fill:var(--brandSoft)} .house g:focus-visible{outline:none} .house g:focus-visible .lv{stroke:var(--water);stroke-width:3}
+  .pr{padding:10px 0;border-bottom:1px solid var(--line)} .pr p{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:7px} .pr p b{font-weight:600;white-space:nowrap}
+  .pipe{display:block;height:10px;border-radius:2px;background:var(--line);overflow:hidden} .pipe i{display:block;height:100%;background:var(--water);min-width:3px}
+  .mon{display:flex;gap:8px;align-items:flex-end;height:148px;margin:8px 0 26px} .mon div{flex:1;text-align:center;font-size:13.5px;color:var(--muted)} .mon i{display:block;background:var(--water);border-radius:3px 3px 0 0;margin:3px 0 5px} .mon .now i{background:var(--accent)} .mon .now{color:var(--ink);font-weight:600}
+  .sub{font-size:18px;font-weight:600;margin:26px 0 8px}
+  .rank{direction:rtl;list-style:none;margin:0;padding:0} .rank li{display:grid;grid-template-columns:30px 1fr auto;gap:4px 10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .rank .n{font-weight:600;color:var(--muted);text-align:center} .rank .v{font-weight:600;direction:ltr} .rank .v small{font-weight:400;color:var(--muted);font-size:13px} .rank .pipe{grid-column:2/4;height:8px}
+  .rank li:first-child{background:var(--head);color:#fff;border:0;border-radius:var(--r);padding:16px 12px;font-size:20px;font-weight:600} .rank li:first-child .n,.rank li:first-child .v small{color:#c5d9dd} .rank li:first-child .pipe{background:rgba(255,255,255,.2)} .rank li:first-child .pipe i{background:var(--accent)}
+  .me{display:flex;align-items:center;gap:12px;margin-bottom:12px} .me .av{width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-weight:600;flex:none}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -128,15 +110,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="IR Mech">
+<meta name="apple-mobile-web-app-title" content="SouthMech">
 </head>
 <body>
-<header>
-  <span class="net" id="net">online</span>
-  <h1 id="title">IR_Mech</h1>
-  <p id="subtitle">Submit your Finished Works and it will be sent automatically.</p>
-  <div class="owner"><span class="av" id="ownerAv">AA</span><span><b id="owner">Abdullah Aboelhamd</b><small id="ownerTitle">Mechanical Technical Office Engineer</small></span></div>
-</header>
+<header class="top-bar"><div class="top-in">
+  <div class="id"><svg class="logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0f5566"/><path d="M376 150H214a53 53 0 0 0 0 106h84a53 53 0 0 1 0 106H136" fill="none" stroke="#fff" stroke-width="66"/><path d="M366 98h34v104h-34zM112 310h34v104h-34z" fill="#f06a30"/></svg><h1>SouthMech</h1><span class="net" id="net"></span><button class="gear" id="n-set" onclick="go('set')" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="tabs on" id="irTabs"><button class="on" id="s-new" onclick="go('new')">Create</button><button id="s-his" onclick="go('his')">History<i id="qBadge" style="display:none">0</i></button><button id="s-c" onclick="go('c')">Code C<i id="cBadge" style="display:none">0</i></button></div>
+  <div class="tabs" id="prTabs"><button class="on" id="t-val" onclick="progTab('val')">Financial</button><button id="t-con" onclick="progTab('con')">Contractors</button></div>
+</div></header>
 
 <main>
   <!-- ======================= NEW ======================= -->
@@ -148,15 +129,15 @@
     </div>
 
     <div class="card">
-      <div class="step"><span class="num">1</span><h2>VILLA NUMBER<span class="req">*</span></h2></div>
+      <div class="step"><span class="num">1</span><h2>Villa number<span class="req">*</span></h2></div>
       <p class="hint">One or more villas (e.g. <b>85, 86</b> or <b>10-15</b>). Each villa = its own IR. S-type villas go with their pair automatically (46 → 46 &amp; 47).</p>
-      <div class="row"><input type="text" id="villaIn" inputmode="text" placeholder="e.g. 85, 86, 10-15" autocomplete="off">
+      <div class="row"><input type="text" id="villaIn" aria-label="Villa number" inputmode="text" placeholder="e.g. 85, 86, 10-15" autocomplete="off">
         <button class="btn" onclick="addVillas()">Add</button></div>
       <div class="chips" id="villas" style="margin-top:10px"></div>
     </div>
 
     <div class="card">
-      <div class="step"><span class="num">2</span><h2>IR TYPE<span class="req">*</span></h2></div>
+      <div class="step"><span class="num">2</span><h2>Finished works<span class="req">*</span></h2></div>
       <p class="hint">Tick every work that is finished. Pick the floor(s) where it asks.</p>
       <input type="text" class="search" id="q" placeholder="Search…" oninput="renderTypes()">
       <div id="types"></div>
@@ -176,7 +157,7 @@
       <div class="sum">
         <div><div class="big" id="count">0</div><div class="small" id="countTxt">IR requests ready</div>
           <a href="#" class="small" id="pvToggle" style="color:var(--brand);font-weight:700;display:none" onclick="st.showPrev=!st.showPrev;update();return false">Show list</a></div>
-        <button class="btn" id="sendBtn" onclick="send()" style="padding:15px 22px;font-size:16px">Send</button>
+        <button class="btn go" id="sendBtn" onclick="send()" style="padding:15px 22px;font-size:16px">Send</button>
       </div>
       <div class="preview" id="preview" style="display:none"></div>
     </div>
@@ -191,6 +172,9 @@
 
   <!-- ======================= OPEN WORK ======================= -->
   <section class="page" id="p-open"><div id="openBox"><div class="empty">Loading…</div></div></section>
+
+  <!-- ======================= PROGRESS ======================= -->
+  <section class="page" id="p-prog"><div id="progBox"></div></section>
 
   <!-- ======================= HISTORY ======================= -->
   <section class="page" id="p-his">
@@ -217,9 +201,10 @@
     </div>
     <div class="card">
       <div class="step"><span class="num">i</span><h2>About</h2></div>
+      <div class="me"><span class="av" id="ownerAv">AA</span><span><b id="owner"></b><br><span class="small" id="ownerTitle"></span></span></div><p id="subtitle" hidden></p>
       <p class="small" id="aText" style="line-height:1.7;margin:0 0 12px;white-space:pre-line"></p>
       <p class="small" style="line-height:1.7;margin:0">
-        <b id="aOwner">Owner: Abdullah Aboelhamd</b><br><span id="aTitle">Mechanical Technical Office Engineer</span><br>
+        <span id="aOwner" hidden></span><span id="aTitle" hidden></span>
         <span id="aDesigner">This Model designed by Eng : Abdullah Aboelhamd</span><br>
         <span id="aVer" style="opacity:.7"></span>
       </p>
@@ -228,11 +213,9 @@
 </main>
 
 <nav>
-  <button class="on" id="n-new" onclick="go('new')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New IR</button>
-  <button id="n-open" onclick="go('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>Open Work</button>
-  <button id="n-c" onclick="go('c')"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><i id="cBadge" style="display:none;background:var(--err)">0</i></span>C Items</button>
-  <button id="n-his" onclick="go('his')"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><i id="qBadge" style="display:none">0</i></span>History</button>
-  <button id="n-set" onclick="go('set')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+  <button class="on" id="n-ir" onclick="go(irPage)"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9.5 14l2 2 4-4.5"/></svg><i id="nBadge" style="display:none">0</i></span>IR</button>
+  <button id="n-open" onclick="go('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5.5 9.5V20h13V9.5M9.5 20v-6h5v6"/></svg>Open work</button>
+  <button id="n-prog" onclick="go('prog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6"/></svg>Progress</button>
 </nav>
 <div class="toast" id="toast"></div>
 
@@ -244,7 +227,7 @@ const S = {
 };
 /* Lists used until the server answers the first time (same as the Google Form) */
 const DEFAULT_CFG = {
-  title:'IR_Mech', subtitle:'Submit your Finished Works and it will be sent automatically.',
+  title:'SouthMech', subtitle:'Submit your Finished Works and it will be sent automatically.',
   designer:'Eng : Abdullah Aboelhamd', owner:'Abdullah Aboelhamd', ownerTitle:'Mechanical Technical Office Engineer',
   floors:['Ground Floor','First Floor','Roof Floor','Upper Roof'],
   who:['ذاتي','شهاب جبريل','مرزوق حامد','الياسمين','الصفوة','إبراهيم بدوي','أحمد السيد أبوغدية','أحمد عبدالغني','علي محمد علي','هاني عبدالحميد','حماده'],
@@ -274,7 +257,7 @@ const DEFAULT_CFG = {
   ].map((r,i)=>({id:i+1,text:r[0],label:r[1],group:r[2],floors:r[3]?r[3].split(',').map(x=>x.trim()):[]}))
 };
 
-const APP_VERSION = '1.4';
+const APP_VERSION = '2.0';
 const DEFAULT_ABOUT = 'Send your finished works from site. The IR requests are prepared at the Mechanical Technical Office with the official Document Control format and drawings, and you can follow every request in History.';
 let cfg = S.get('cfg', DEFAULT_CFG);
 const st = { villas: [], sel: {}, who: '', weight: '' };   // sel: typeId -> [floors]
@@ -282,15 +265,24 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function toast(msg, ms=2600){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'), ms); }
-function go(p){ ['new','open','c','his','set'].forEach(x=>{ $('p-'+x).classList.toggle('on',x===p); $('n-'+x).classList.toggle('on',x===p); });
-  document.body.classList.toggle('slim', p==='open');
-  if(p==='open'){ openSel=null; window.scrollTo(0,0); renderOpen(); loadOpen(false); return; }
-  window.scrollTo({top:0,behavior:'smooth'}); if(p==='his') { renderQueue(); loadHistory(); } if(p==='c') loadNotices(false); }
+const IR_PAGES = ['new','his','c']; let irPage = 'new';
+function go(p){
+  if(IR_PAGES.includes(p)) irPage = p;
+  ['new','open','c','his','set','prog'].forEach(x=>$('p-'+x).classList.toggle('on',x===p));
+  IR_PAGES.forEach(x=>$('s-'+x).classList.toggle('on',x===p));
+  $('n-ir').classList.toggle('on', IR_PAGES.includes(p)); ['open','prog','set'].forEach(x=>$('n-'+x).classList.toggle('on',x===p));
+  $('irTabs').classList.toggle('on', IR_PAGES.includes(p)); $('prTabs').classList.toggle('on', p==='prog');
+  window.scrollTo(0,0);
+  if(p==='open'){ openSel=null; renderOpen(); loadOpen(false); }
+  if(p==='prog'){ renderProg(); loadProg(false); }
+  if(p==='his'){ renderQueue(); loadHistory(); }
+  if(p==='c') loadNotices(false);
+}
 window.openPage = p => go(p);      // used by the phone notification
 
 /* ---------------- header / lists ---------------- */
 function applyCfg(){
-  $('title').textContent = cfg.title || 'IR_Mech'; document.title = cfg.title || 'IR_Mech';
+  
   $('subtitle').textContent = cfg.subtitle || '';
   const ow = cfg.owner || DEFAULT_CFG.owner, ot = cfg.ownerTitle || DEFAULT_CFG.ownerTitle;
   $('owner').textContent = ow; $('ownerTitle').textContent = ot;
@@ -312,7 +304,7 @@ function renderTypes(){
   cfg.types.forEach(t=>{ if(q && !(t.label+' '+t.text+' '+t.group).toLowerCase().includes(q)) return; (groups[t.group]=groups[t.group]||[]).push(t); });
   let h = '';
   Object.keys(groups).forEach(g=>{
-    h += `<div class="grp">${esc(g)}</div>`;
+    h += `<div class="grp" data-g="${esc(g)}">${esc(g)}</div>`;
     groups[g].forEach(t=>{
       const on = st.sel[t.id]; const fl = on || [];
       h += `<div class="item ${on?'on':''}" data-id="${t.id}"><div class="t"><span class="tick"></span><span>${esc(t.label)}</span>
@@ -354,7 +346,7 @@ function pushVilla(v){ const i = villaInfo(v); if(i.id && !st.villas.includes(i.
 function badVillas(){ return st.villas.filter(v=>!villaInfo(v.split(' & ')[0]).type); }
 function renderVillas(){
   $('villas').innerHTML = st.villas.map((v,i)=>{ const t = villaInfo(v.split(' & ')[0]).type;
-    return `<span class="chip villa" style="${t?'':'background:#fee2e2;color:#991b1b'}">Villa ${esc(v)}
+    return `<span class="chip villa ${t?'':'bad'}">Villa ${esc(v)}
       <small style="opacity:.7;font-weight:600">${t?esc(t):'not in list'}</small> <span class="x" data-i="${i}">✕</span></span>`; }).join('');
   $('villas').querySelectorAll('.x').forEach(x=>x.onclick=()=>{ st.villas.splice(+x.dataset.i,1); renderVillas(); update(); });
 }
@@ -421,7 +413,7 @@ async function loadConfig(manual){
     const j = await api({action:'config'});
     cfg = {...DEFAULT_CFG, ...j}; S.set('cfg', cfg); applyCfg();
     $('cfgInfo').textContent = `Lists loaded: ${cfg.types.length} IR types, ${cfg.who.length} names.`;
-    if(manual) toast('Lists updated ✓');
+    if(manual) toast('Lists updated');
   }catch(e){ $('cfgInfo').textContent = 'Using saved lists (' + e.message + ')'; if(manual) toast(e.message); }
 }
 
@@ -436,7 +428,7 @@ async function flush(){
     for (const job of [...q]) {
       if(!navigator.onLine) break;
       try { await api({}, job); q = queue().filter(x=>x.batch!==job.batch); setQueue(q);
-            toast(`${job.items.length} request${job.items.length>1?'s':''} delivered to the office ✓`); }
+            toast(`${job.items.length} request${job.items.length>1?'s':''} delivered to the office`); }
       catch(e){ setTimeout(flush, 20000); break; }        // try again in 20 s
     }
   } finally { flushing = false; if($('p-his').classList.contains('on')) renderQueue(); }
@@ -483,7 +475,7 @@ function stClass(s){ if(!s) return ['wait','Waiting for PC']; if(/^(created|resu
   if(/already|skip/i.test(s)) return ['warn', s]; return ['err', s]; }
 function renderQueue(){
   const q = queue(); const n = q.reduce((a,j)=>a+j.items.length,0);
-  $('queueBox').innerHTML = q.length ? `<div class="card hist" style="border-left:4px solid var(--accent)"><b>${n} request${n>1?'s':''} on the way</b>
+  $('queueBox').innerHTML = q.length ? `<div class="card hist flag"><b>${n} request${n>1?'s':''} on the way</b>
      <div class="meta">${navigator.onLine?'Being delivered to the office…':'They go out by themselves when the phone is online.'}</div>
      <button class="btn ghost" style="margin-top:10px" onclick="flush()">Send now</button></div>` : '';
 }
@@ -491,11 +483,11 @@ function renderHistory(rows){
   $('hist').innerHTML = rows.length ? rows.map(r=>{ const [c,t]=stClass(r.status); const d=new Date(r.time);
     return `<div class="card hist"><div class="top"><b>Villa ${esc(r.villa)}</b><span class="st ${c}">${esc(t)}</span></div>
     <div class="ty">${workText(r.type, r.floor)}</div>
-    <div class="meta">${isNaN(d)?esc(r.time):d.toLocaleString()} · <span class="rtl">${esc(r.who)}</span> · ${esc(r.weight)}</div></div>`; }).join('')
+    <div class="meta">${isNaN(d)?esc(r.time):d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}, <span class="rtl">${esc(r.who)}</span>, ${esc(r.weight)}</div></div>`; }).join('')
     : '<div class="empty">No requests yet.</div>';
 }
 /* shown above a list when it could not be refreshed from the sheet (so an old copy is never mistaken for the real one) */
-function staleBar(msg){ return `<div class="card hist" style="border-left:4px solid var(--err);animation:none"><b>Not updated</b>
+function staleBar(msg){ return `<div class="card hist flag"><b>Not updated</b>
   <div class="meta">${esc(msg)} — this list may be old. <a href="#" onclick="go('set');return false" style="color:var(--brand);font-weight:700">Settings</a></div></div>`; }
 const pinError = e => /pin/i.test(e.message);
 async function loadHistory(){
@@ -521,13 +513,13 @@ function workText(type, floor){
 let notices = S.get('notices', []);
 function renderNotices(){
   const open = notices.filter(n=>!n.response);
-  const b = $('cBadge'); b.style.display = open.length ? 'inline' : 'none'; b.textContent = open.length;
-  if(!notices.length){ $('notices').innerHTML = '<div class="empty">No IRs with code C for you. 👍</div>'; return; }
+  const b = $('cBadge'); [b,$('nBadge')].forEach(x=>{ x.style.display = open.length ? 'inline' : 'none'; x.textContent = open.length; });
+  if(!notices.length){ $('notices').innerHTML = '<div class="empty">No IRs with code C for you.</div>'; return; }
   $('notices').innerHTML = notices.map(n=>{
     let state = '';
     if (n.response === 'Resubmit') state = n.pc ? (/^created/i.test(n.pc) ? ['ok', n.pc] : ['err', n.pc]) : ['wait','Resubmit – waiting for PC'];
     else if (n.response) state = ['warn', 'Not ready'];
-    return `<div class="card hist" style="${n.response?'':'border-left:4px solid var(--err)'}">
+    return `<div class="card hist">
       <div class="top"><b>Villa ${esc(n.villa)}</b>${state ? `<span class="st ${state[0]}">${esc(state[1])}</span>` : `<span class="st err">Code ${esc(n.code||'C')}</span>`}</div>
       <div class="ty">${workText(n.type, n.floor)}</div>
       <div class="meta">${esc(n.irno)}${n.comment?'<br>'+esc(n.comment):''}${n.response?`<br>${esc(n.response)} by ${esc(n.by||'')}`:''}</div>
@@ -541,7 +533,7 @@ async function loadNotices(manual){
   try{
     const j = await api({action:'notices', pin:S.get('pin',''), by:(S.get('name','')||'').trim()});
     notices = j.rows || []; S.set('notices', notices); renderNotices();
-    if(manual) toast('Updated ✓');
+    if(manual) toast('Updated');
   }catch(e){
     if (pinError(e)) { notices = []; S.set('notices', []); }
     renderNotices(); $('notices').innerHTML = staleBar(e.message) + $('notices').innerHTML;
@@ -563,7 +555,7 @@ function renderOpen(){
   let h = `<div class="h"><div><h2>Open work</h2><span class="small">Updated ${esc(openDate())}</span></div><button class="btn ghost" onclick="loadOpen(true)">Refresh</button></div>
     <p class="hint" style="margin:0 2px 4px">Tap a number to see the villas.</p>` + bar;
   [...new Set(live.map(w=>w.group))].forEach(g=>{
-    h += `<div class="grp">${esc(g)}</div><div class="card ow">` + live.filter(w=>w.group===g).map(w=>`<div class="ln"><span>${esc(w.work)}</span>` +
+    h += `<div class="grp" data-g="${esc(g)}">${esc(g)}</div><div class="card ow">` + live.filter(w=>w.group===g).map(w=>`<div class="ln"><span>${esc(w.work)}</span>` +
       w.parts.map(p=>`<button class="pill" data-w="${esc(w.work)}" data-f="${esc(p.floor)}" ${p.villas.length?'':'disabled'} aria-label="${esc(w.work+' '+p.floor)}: ${p.villas.length} villas"><b>${p.villas.length}</b><small>${esc(FLOOR_SHORT[p.floor]||p.floor||'villas')}</small></button>`).join('') + '</div>').join('') + '</div>';
   });
   if(none.length) h += `<p class="small" style="margin:2px 4px 14px;line-height:1.6">No open villas now: ${none.map(w=>esc(w.work)).join(', ')}.</p>`;
@@ -574,7 +566,7 @@ function openVillas(w){
   const tiles = []; part.villas.forEach(v=>{ const pair = villaInfo(v).id.split(' & ');            // semi-detached pair = one tile when both are open
     const t = pair.length>1 && pair.every(x=>part.villas.includes(x)) ? pair.join(' & ') : v; if(!tiles.includes(t)) tiles.push(t); });
   return `<div class="owHead"><button class="back" data-back="1">‹ All works</button><h2>${esc(w.work)}</h2>
-    <span class="small">${part.villas.length} open villa${part.villas.length===1?'':'s'}${part.floor?' · '+esc(part.floor):''} · updated ${esc(openDate())}</span>` +
+    <span class="small">${part.villas.length} open villa${part.villas.length===1?'':'s'}${part.floor?', '+esc(part.floor).toLowerCase():''}. Updated ${esc(openDate())}</span>` +
     (w.parts.length>1 ? `<div class="seg">${w.parts.map(p=>`<button class="${p===part?'on':''}" data-w="${esc(w.work)}" data-f="${esc(p.floor)}">${esc(FLOOR_SHORT[p.floor]||p.floor)} (${p.villas.length})</button>`).join('')}</div>` : '') + `</div>` +
     (tiles.length ? `<div class="vgrid">${tiles.map(t=>`<div class="${t.includes('&')?'two':''}"><b>${esc(t)}</b><small>${esc(villaInfo(t.split(' & ')[0]).type)}</small></div>`).join('')}</div>` : '<div class="empty">No open villas on this floor now.</div>');
 }
@@ -588,7 +580,7 @@ function appBack(){ if(!openSel || !$('p-open').classList.contains('on')) return
 async function loadOpen(manual){
   try{
     const j = await api({action:'openwork', pin:S.get('pin','')});
-    openWork = {at:j.at, items:j.items||[]}; openErr = ''; S.set('open', openWork); if(manual) toast('Updated ✓');
+    openWork = {at:j.at, items:j.items||[]}; openErr = ''; S.set('open', openWork); if(manual) toast('Updated');
   }catch(e){
     openErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message;
     if(pinError(e)){ openWork = null; S.set('open', null); }
@@ -596,6 +588,63 @@ async function loadOpen(manual){
   }
   if($('p-open').classList.contains('on')) renderOpen();
 }
+/* ---------------- progress (made by the office PC twice a day) ----------------
+   prog = { at, month, value:{budget, done, month, months:[{month,value}], items:[{name,done,budget}]},
+            contractors:{month:{quantity:[{name,value}], quality:[..]}, all:{..}} } */
+let prog = S.get('prog', null), progErr = '', progPage = 'val', progSpan = 'month', progFloor = 'Ground Floor';
+const LEVELS = [['Roof', /roof/i], ['First Floor', /^first/i], ['Ground Floor', /^ground/i], ['Below ground', /below sog/i], ['Outside the villa', /./]];
+const num = v => Number(v) || 0;
+const mil = v => (num(v)/1e6).toFixed(num(v) < 1e6 ? 2 : 1);
+const pct = (a,b) => { const p = num(b) ? 100*num(a)/num(b) : 0; return (p && p < 10 ? p.toFixed(1) : Math.round(p)) + '%'; };
+const monthName = (m, style) => new Date(m + '-15').toLocaleDateString('en-GB', {month: style || 'short'});
+function progTab(t){ progPage = t; renderProg(); window.scrollTo(0,0); }
+function renderProg(){
+  $('t-val').classList.toggle('on', progPage==='val'); $('t-con').classList.toggle('on', progPage==='con');
+  const box = $('progBox'), bar = progErr ? staleBar(progErr) : '';
+  if(!prog || !prog.value){ box.innerHTML = bar || '<div class="empty">The office has not sent the progress yet.</div>'; return; }
+  const d = new Date(prog.at), upd = `<p class="small" style="margin:18px 0 10px">Updated ${isNaN(d) ? esc(prog.at) : d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</p>`;
+  box.innerHTML = bar + (progPage==='val' ? valueHtml() : contractorsHtml()) + upd;
+  box.querySelectorAll('[data-lv]').forEach(g=>{ const f = ()=>{ progFloor = g.dataset.lv; renderProg(); };
+    g.onclick = f; g.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); f(); } }; });
+  box.querySelectorAll('[data-span]').forEach(b=>b.onclick=()=>{ progSpan = b.dataset.span; renderProg(); });
+}
+function valueHtml(){
+  const v = prog.value, lv = LEVELS.map(l=>({name:l[0], items:[], done:0, budget:0}));
+  v.items.forEach(i=>{ const l = lv[LEVELS.findIndex(x=>x[1].test(i.name))]; l.items.push(i); l.done += num(i.done); l.budget += num(i.budget); });
+  const sel = lv.find(l=>l.name===progFloor) || lv[2], now = v.months[v.months.length-1], max = Math.max(...v.months.map(m=>num(m.value)), 1);
+  return `<div class="fig"><div><span>Mechanical work done</span><b>${mil(v.done)} <small>million</small></b></div><div class="r"><span>In ${esc(monthName(now.month,'long'))}</span><b>${mil(v.month)}</b></div></div>
+    <p class="hint">${pct(v.done, v.budget)} of ${mil(v.budget)} million</p>
+    ${house(lv, sel)}
+    <h2 class="sub">${esc(sel.name)}</h2>
+    ${sel.items.map(i=>`<div class="pr"><p><span>${esc(shortName(i.name, sel.name))}</span><b>${pct(i.done,i.budget)}</b></p><div class="pipe"><i style="width:${num(i.budget)?Math.min(100,100*num(i.done)/num(i.budget)).toFixed(1):0}%"></i></div></div>`).join('')}
+    <h2 class="sub">Done each month, million</h2>
+    <div class="mon">${v.months.map((m,k)=>`<div class="${k===v.months.length-1?'now':''}">${mil(m.value)}<i style="height:${Math.max(3,Math.round(96*num(m.value)/max))}px"></i>${esc(monthName(m.month))}</div>`).join('')}</div>`;
+}
+const shortName = (n, floor) => { const t = n.replace(floor,'').replace(/ Villa$/,'').replace(/^Plumbing (?=Insp|Gully|Valve)/,'').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+/* the villa cut open: every level has its own pipe, filled by the work done there */
+function house(lv, sel){
+  const box = [[46,20,268,52],[30,80,300,60],[30,148,300,60],[46,224,268,52],[8,288,344,52]];
+  const lev = lv.map((l,k)=>{ const [x,y,w,h] = box[k], p = l.budget ? Math.min(1,l.done/l.budget) : 0, L = w-28, py = y+h-19;
+    return `<g data-lv="${esc(l.name)}" class="${l===sel?'sel':''}" role="button" tabindex="0" aria-label="${esc(l.name)} ${pct(l.done,l.budget)}"><rect class="lv" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>
+      <text x="${x+14}" y="${y+22}" font-size="14.5" font-weight="${l===sel?600:400}">${esc(l.name)}</text><text x="${x+w-14}" y="${y+22}" font-size="15.5" font-weight="600" text-anchor="end">${pct(l.done,l.budget)}</text>
+      <rect x="${x+14}" y="${py}" width="${L}" height="9" rx="2" fill="var(--line)"/><rect x="${x+14}" y="${py}" width="${Math.max(4,L*p).toFixed(1)}" height="9" rx="2" fill="var(--${k>2?'accent':'water'})"/></g>`; }).join('');
+  return `<svg class="house" viewBox="0 0 360 346" role="group" aria-label="Work done on each level of the villa">
+    <path d="M40 14h280M24 76h312M24 144h312M24 212h312" stroke="var(--brand)" stroke-width="5"/><path d="M0 218h360" stroke="var(--wall)" stroke-width="5"/>${lev}</svg>`;
+}
+function contractorsHtml(){
+  const c = prog.contractors[progSpan];
+  const list = (rows, unit) => { const top = Math.max(...rows.map(r=>num(r.value)), 1);
+    return rows.length ? `<ol class="rank">${rows.map((r,i)=>`<li><span class="n">${i+1}</span><span>${esc(r.name)}</span><span class="v">${num(r.value)}${unit}</span><span class="pipe"><i style="width:${(100*num(r.value)/(unit==='%'?100:top)).toFixed(1)}%"></i></span></li>`).join('')}</ol>` : '<p class="hint">Not enough work yet.</p>'; };
+  return `<div class="seg" style="margin-top:0"><button class="${progSpan==='month'?'on':''}" data-span="month">${esc(monthName(prog.month,'long'))}</button><button class="${progSpan==='all'?'on':''}" data-span="all">All time</button></div>
+    <h2 class="sub">Amount of work</h2>${list(c.quantity, ' <small>works</small>')}
+    <h2 class="sub">Quality of work</h2>${list(c.quality, '%')}`;
+}
+async function loadProg(manual){
+  try{ const j = await api({action:'progress', pin:S.get('pin','')}); prog = j.data || null; progErr = ''; S.set('prog', prog); }
+  catch(e){ progErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message; if(pinError(e)){ prog = null; S.set('prog', null); } }
+  if($('p-prog').classList.contains('on')) renderProg();
+}
+
 function askSheet(title, text, yes){
   return new Promise(res=>{
     const m = document.createElement('div'); m.className='modal';
@@ -611,14 +660,14 @@ async function answer(irno, response){
   if(response==='Resubmit' && !(await askSheet('Resubmit this IR?', esc(irno) + '<br>The office PC will create the next Rev.', 'Resubmit'))) return;
   try{
     await api({}, {action:'respond', pin:S.get('pin',''), by:(S.get('name','')||'').trim(), irno, response});
-    toast(response==='Resubmit' ? 'Sent – the PC will make the new Rev ✓' : 'Saved ✓'); loadNotices(false);
+    toast(response==='Resubmit' ? 'Sent – the PC will make the new Rev' : 'Saved'); loadNotices(false);
   }catch(e){ toast(e.message); }
 }
 
 /* ---------------- settings ---------------- */
 function fillSettings(){ $('sName').value=S.get('name',''); $('sUrl').value=url(); $('sPin').value=S.get('pin',''); }
 function saveSettings(){ S.set('name',$('sName').value.trim()); const u=$('sUrl').value.trim(); S.set('url', u===DEFAULT_URL ? '' : u); $('sUrl').value=url(); S.set('pin',$('sPin').value.trim());
-  toast('Saved ✓'); nativeSync(); loadConfig(true); loadNotices(false); }
+  toast('Saved'); nativeSync(); loadConfig(true); loadNotices(false); }
 /* the phone app checks for new C items in the background (notification) with the same settings */
 function nativeSync(){ try{ if(window.Android) Android.saveConfig(url(), S.get('pin',''), (S.get('name','')||'').trim()); }catch(e){} }
 
@@ -630,6 +679,7 @@ function demoApi(params, body){
     {group:'Builder Work', work:'Builder Work', floor:'First Floor', villas:['124','127','128']},{group:'Builder Work', work:'Builder Work', floor:'Roof Floor', villas:['112']},
     {group:'Water Supply', work:'Water Supply Piping Inside Toilets', floor:'Ground Floor', villas:['5','6','10','11','13','46','47']},{group:'Water Supply', work:'Water Supply Piping Inside Toilets', floor:'First Floor', villas:['5','6','10']},
     {group:'Fixtures & Drains', work:'Floor Drains', floor:'Ground Floor', villas:[]}]});
+  if (params.action==='progress') return Promise.resolve({ok:true, data:S.get('demoProg', null)});
   if (params.action==='history') return Promise.resolve({ok:true, rows});
   const dn = S.get('demoNotices', [
     {irno:'PEG-1202-CP2C-CN-SH-CIR-MECH-09278-Rev00', villa:'85', type:'Installation and Testing of Drainage Piping Network Inside Ground Floor Toilets', floor:'', code:'C', comment:'Slope not as per drawing', response:''},
@@ -640,7 +690,7 @@ function demoApi(params, body){
 }
 
 /* ---------------- start ---------------- */
-function net(){ $('net').textContent = navigator.onLine ? 'online' : 'offline'; if(navigator.onLine) flush(); }
+function net(){ $('net').textContent = navigator.onLine ? '' : 'Offline'; $('net').classList.toggle('off', !navigator.onLine); if(navigator.onLine) flush(); }
 window.addEventListener('online', net); window.addEventListener('offline', net);
 fillSettings(); applyCfg(); renderVillas(); setQueue(queue()); net(); loadConfig(false);
 renderNotices(); loadNotices(false); nativeSync();
