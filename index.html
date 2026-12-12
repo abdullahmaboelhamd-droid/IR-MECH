@@ -103,6 +103,22 @@
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;animation:fade .2s}
   .modal .sheet{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:up .3s ease}
   @keyframes fade{from{opacity:0}}
+  /* open work */
+  body.slim header{padding-bottom:16px;border-radius:0 0 20px 20px} body.slim header p,body.slim .owner{display:none}
+  .ow{padding:4px 14px;animation:none}
+  .ow .ln{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)} .ow .ln:last-child{border:0}
+  .ow .ln>span{flex:1;font-size:14.5px;line-height:1.35}
+  .pill{border:1.5px solid var(--line);background:none;border-radius:13px;min-width:62px;min-height:46px;padding:5px 8px;cursor:pointer;text-align:center;flex:none}
+  .pill b{display:block;font-size:17px;line-height:1.15;color:var(--brand)} .pill small{font-size:10.5px;color:var(--muted)}
+  .pill:active{background:var(--brandSoft)} .pill:disabled{opacity:.4}
+  .owHead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -14px 10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .owHead .back{border:0;background:none;color:var(--brand);font-weight:700;padding:8px 10px 8px 0;font-size:14.5px;cursor:pointer}
+  .owHead h2{margin:2px 0 0;font-size:18px;line-height:1.3}
+  .seg{display:flex;gap:8px;margin-top:10px} .seg button{flex:1;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14px;cursor:pointer}
+  .seg button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+  .vgrid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center}
+  .vgrid b{display:block;font-size:17px;white-space:nowrap} .vgrid small{font-size:10.5px;color:var(--muted)} .vgrid .two{grid-column:span 2}
   .sticky{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4}
 </style>
 
@@ -173,6 +189,9 @@
     <div id="notices"><div class="empty">Nothing yet.</div></div>
   </section>
 
+  <!-- ======================= OPEN WORK ======================= -->
+  <section class="page" id="p-open"><div id="openBox"><div class="empty">Loading…</div></div></section>
+
   <!-- ======================= HISTORY ======================= -->
   <section class="page" id="p-his">
     <div class="h"><h2>My requests</h2><button class="btn ghost" onclick="loadHistory()">Refresh</button></div>
@@ -210,6 +229,7 @@
 
 <nav>
   <button class="on" id="n-new" onclick="go('new')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New IR</button>
+  <button id="n-open" onclick="go('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>Open Work</button>
   <button id="n-c" onclick="go('c')"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><i id="cBadge" style="display:none;background:var(--err)">0</i></span>C Items</button>
   <button id="n-his" onclick="go('his')"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><i id="qBadge" style="display:none">0</i></span>History</button>
   <button id="n-set" onclick="go('set')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
@@ -254,7 +274,7 @@ const DEFAULT_CFG = {
   ].map((r,i)=>({id:i+1,text:r[0],label:r[1],group:r[2],floors:r[3]?r[3].split(',').map(x=>x.trim()):[]}))
 };
 
-const APP_VERSION = '1.3';
+const APP_VERSION = '1.4';
 const DEFAULT_ABOUT = 'Send your finished works from site. The IR requests are prepared at the Mechanical Technical Office with the official Document Control format and drawings, and you can follow every request in History.';
 let cfg = S.get('cfg', DEFAULT_CFG);
 const st = { villas: [], sel: {}, who: '', weight: '' };   // sel: typeId -> [floors]
@@ -262,7 +282,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function toast(msg, ms=2600){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'), ms); }
-function go(p){ ['new','c','his','set'].forEach(x=>{ $('p-'+x).classList.toggle('on',x===p); $('n-'+x).classList.toggle('on',x===p); });
+function go(p){ ['new','open','c','his','set'].forEach(x=>{ $('p-'+x).classList.toggle('on',x===p); $('n-'+x).classList.toggle('on',x===p); });
+  document.body.classList.toggle('slim', p==='open');
+  if(p==='open'){ openSel=null; window.scrollTo(0,0); renderOpen(); loadOpen(false); return; }
   window.scrollTo({top:0,behavior:'smooth'}); if(p==='his') { renderQueue(); loadHistory(); } if(p==='c') loadNotices(false); }
 window.openPage = p => go(p);      // used by the phone notification
 
@@ -526,6 +548,54 @@ async function loadNotices(manual){
     if(manual) toast(e.message);
   }
 }
+/* ---------------- open work (made by the office PC twice a day from the DC register) ----------------
+   open = { at, items:[{group, work, floor, villas:[..]}] } */
+let openWork = S.get('open', null), openSel = null, openErr = '';       // openSel = {work, floor}: the villas screen
+const FLOOR_SHORT = {'Ground Floor':'Ground','First Floor':'First','Roof Floor':'Roof'};
+function openDate(){ const d = new Date(openWork.at); return isNaN(d) ? openWork.at : d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }
+function renderOpen(){
+  const box = $('openBox');
+  const bar = openErr ? staleBar(openErr) : '';
+  if(!openWork || !openWork.items || !openWork.items.length){ box.innerHTML = bar || '<div class="empty">No open work list from the office yet.</div>'; return; }
+  const works = []; openWork.items.forEach(i=>{ let w = works.find(x=>x.work===i.work); if(!w) works.push(w={work:i.work, group:i.group, parts:[]}); w.parts.push(i); });
+  if(openSel){ const w = works.find(x=>x.work===openSel.work); if(w){ box.innerHTML = bar + openVillas(w); wireOpen(box); return; } openSel = null; }
+  const live = works.filter(w=>w.parts.some(p=>p.villas.length)), none = works.filter(w=>!live.includes(w));
+  let h = `<div class="h"><div><h2>Open work</h2><span class="small">Updated ${esc(openDate())}</span></div><button class="btn ghost" onclick="loadOpen(true)">Refresh</button></div>
+    <p class="hint" style="margin:0 2px 4px">Tap a number to see the villas.</p>` + bar;
+  [...new Set(live.map(w=>w.group))].forEach(g=>{
+    h += `<div class="grp">${esc(g)}</div><div class="card ow">` + live.filter(w=>w.group===g).map(w=>`<div class="ln"><span>${esc(w.work)}</span>` +
+      w.parts.map(p=>`<button class="pill" data-w="${esc(w.work)}" data-f="${esc(p.floor)}" ${p.villas.length?'':'disabled'} aria-label="${esc(w.work+' '+p.floor)}: ${p.villas.length} villas"><b>${p.villas.length}</b><small>${esc(FLOOR_SHORT[p.floor]||p.floor||'villas')}</small></button>`).join('') + '</div>').join('') + '</div>';
+  });
+  if(none.length) h += `<p class="small" style="margin:2px 4px 14px;line-height:1.6">No open villas now: ${none.map(w=>esc(w.work)).join(', ')}.</p>`;
+  box.innerHTML = h; wireOpen(box);
+}
+function openVillas(w){
+  const part = w.parts.find(p=>p.floor===openSel.floor) || w.parts[0];
+  const tiles = []; part.villas.forEach(v=>{ const pair = villaInfo(v).id.split(' & ');            // semi-detached pair = one tile when both are open
+    const t = pair.length>1 && pair.every(x=>part.villas.includes(x)) ? pair.join(' & ') : v; if(!tiles.includes(t)) tiles.push(t); });
+  return `<div class="owHead"><button class="back" data-back="1">‹ All works</button><h2>${esc(w.work)}</h2>
+    <span class="small">${part.villas.length} open villa${part.villas.length===1?'':'s'}${part.floor?' · '+esc(part.floor):''} · updated ${esc(openDate())}</span>` +
+    (w.parts.length>1 ? `<div class="seg">${w.parts.map(p=>`<button class="${p===part?'on':''}" data-w="${esc(w.work)}" data-f="${esc(p.floor)}">${esc(FLOOR_SHORT[p.floor]||p.floor)} (${p.villas.length})</button>`).join('')}</div>` : '') + `</div>` +
+    (tiles.length ? `<div class="vgrid">${tiles.map(t=>`<div class="${t.includes('&')?'two':''}"><b>${esc(t)}</b><small>${esc(villaInfo(t.split(' & ')[0]).type)}</small></div>`).join('')}</div>` : '<div class="empty">No open villas on this floor now.</div>');
+}
+let openY = 0;                                                        // the list comes back where it was
+function wireOpen(box){
+  box.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ if(!openSel) openY = window.scrollY; openSel = {work:b.dataset.w, floor:b.dataset.f}; renderOpen(); window.scrollTo(0,0); });
+  const k = box.querySelector('[data-back]'); if(k) k.onclick = appBack;
+}
+/* phone back button: villas -> list. true = handled here */
+function appBack(){ if(!openSel || !$('p-open').classList.contains('on')) return false; openSel = null; renderOpen(); window.scrollTo(0, openY); return true; }
+async function loadOpen(manual){
+  try{
+    const j = await api({action:'openwork', pin:S.get('pin','')});
+    openWork = {at:j.at, items:j.items||[]}; openErr = ''; S.set('open', openWork); if(manual) toast('Updated ✓');
+  }catch(e){
+    openErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message;
+    if(pinError(e)){ openWork = null; S.set('open', null); }
+    if(manual) toast(openErr);
+  }
+  if($('p-open').classList.contains('on')) renderOpen();
+}
 function askSheet(title, text, yes){
   return new Promise(res=>{
     const m = document.createElement('div'); m.className='modal';
@@ -556,6 +626,10 @@ function nativeSync(){ try{ if(window.Android) Android.saveConfig(url(), S.get('
 function demoApi(params, body){
   const rows = S.get('demoRows', []);
   if (body && body.action==='submit'){ body.items.forEach(i=>rows.unshift({time:new Date().toISOString(), ...i, who:body.who, weight:body.weight, status:'', note:''})); S.set('demoRows', rows.slice(0,60)); return Promise.resolve({ok:true, added:body.items.length}); }
+  if (params.action==='openwork') return Promise.resolve({ok:true, at:new Date().toISOString(), items:[
+    {group:'Builder Work', work:'Builder Work', floor:'First Floor', villas:['124','127','128']},{group:'Builder Work', work:'Builder Work', floor:'Roof Floor', villas:['112']},
+    {group:'Water Supply', work:'Water Supply Piping Inside Toilets', floor:'Ground Floor', villas:['5','6','10','11','13','46','47']},{group:'Water Supply', work:'Water Supply Piping Inside Toilets', floor:'First Floor', villas:['5','6','10']},
+    {group:'Fixtures & Drains', work:'Floor Drains', floor:'Ground Floor', villas:[]}]});
   if (params.action==='history') return Promise.resolve({ok:true, rows});
   const dn = S.get('demoNotices', [
     {irno:'PEG-1202-CP2C-CN-SH-CIR-MECH-09278-Rev00', villa:'85', type:'Installation and Testing of Drainage Piping Network Inside Ground Floor Toilets', floor:'', code:'C', comment:'Slope not as per drawing', response:''},
