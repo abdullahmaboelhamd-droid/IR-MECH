@@ -101,6 +101,15 @@
   .rank .n{font-weight:600;color:var(--muted);text-align:center} .rank .v{font-weight:600;direction:ltr} .rank .v small{font-weight:400;color:var(--muted);font-size:13px} .rank .pipe{grid-column:2/4;height:8px}
   .rank li:first-child{background:var(--head);color:#fff;border:0;border-radius:var(--r);padding:16px 12px;font-size:20px;font-weight:600} .rank li:first-child .n,.rank li:first-child .v small{color:#c5d9dd} .rank li:first-child .pipe{background:rgba(255,255,255,.2)} .rank li:first-child .pipe i{background:var(--accent)}
   .me{display:flex;align-items:center;gap:12px;margin-bottom:12px} .me .av{width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-weight:600;flex:none}
+  .hub{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 0;min-height:76px;cursor:pointer} .hub b{display:block;font-size:18px;font-weight:600} .hub small{font-size:14px;color:var(--muted)} .hub svg,.backb svg{flex:none} .hub svg{color:var(--muted)} .hub:active{background:var(--soft)}
+  .backb{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;margin:-8px 0 12px -5px;min-height:46px;font-size:20px;font-weight:600;cursor:pointer}
+  .ask{margin-bottom:18px;display:flex;align-items:center;gap:12px;font-size:14.5px} .ask .btn{flex:none} .ask p{flex:1}
+  /* villa */
+  .vask{margin-bottom:20px} .vhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px} .vhead h2{font-size:26px;font-weight:600}
+  .facts{display:flex;gap:8px;margin:12px 0 14px} .facts div{flex:1;background:var(--soft);border-radius:10px;padding:10px 12px} .facts dt{font-size:13px;color:var(--muted)} .facts dd{margin:0;font-size:18px;font-weight:600}
+  .vp{border:0;padding:2px 0 0} .vg{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;margin:26px 0 2px;color:var(--k)} .vg i{font-style:normal;font-size:14px;line-height:24px;min-width:28px;text-align:center;border-radius:7px;padding:0 8px;background:var(--k);color:var(--card)}
+  .vg.o{--k:var(--accent)} .vg.s{--k:var(--water)} .vg.d{--k:var(--ok)} .vg.n{--k:var(--muted)}
+  .vl{list-style:none;margin:0;padding:0} .vl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.35} .vl small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px} .vl em{font-style:normal;font-size:13px;font-weight:600;color:var(--err);white-space:nowrap}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -116,7 +125,6 @@
 <header class="top-bar"><div class="top-in">
   <div class="id"><svg class="logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0f5566"/><path d="M376 150H214a53 53 0 0 0 0 106h84a53 53 0 0 1 0 106H136" fill="none" stroke="#fff" stroke-width="66"/><path d="M366 98h34v104h-34zM112 310h34v104h-34z" fill="#f06a30"/></svg><h1>SouthMech</h1><span class="net" id="net"></span><button class="gear" id="n-set" onclick="go('set')" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div class="tabs on" id="irTabs"><button class="on" id="s-new" onclick="go('new')">Create</button><button id="s-his" onclick="go('his')">History<i id="qBadge" style="display:none">0</i></button><button id="s-c" onclick="go('c')">Code C<i id="cBadge" style="display:none">0</i></button></div>
-  <div class="tabs" id="prTabs"><button class="on" id="t-val" onclick="progTab('val')">Financial</button><button id="t-con" onclick="progTab('con')">Contractors</button></div>
 </div></header>
 
 <main>
@@ -165,7 +173,7 @@
 
   <!-- ======================= C ITEMS ======================= -->
   <section class="page" id="p-c">
-    <div class="h"><h2>IRs with code C</h2><button class="btn ghost" onclick="loadNotices(true)">Refresh</button></div>
+    <div id="pushAsk"></div><div class="h"><h2>IRs with code C</h2><button class="btn ghost" onclick="loadNotices(true)">Refresh</button></div>
     <p class="hint" style="margin:0 2px 12px">Choose for each one: <b>Resubmit</b> (the office PC makes the next Rev) or <b>Not ready</b>.</p>
     <div id="notices"><div class="empty">Nothing yet.</div></div>
   </section>
@@ -199,6 +207,7 @@
       </div>
       <p class="small" id="cfgInfo" style="margin-top:12px"></p>
     </div>
+    <div class="card" id="pushBox"></div>
     <div class="card">
       <div class="step"><span class="num">i</span><h2>About</h2></div>
       <div class="me"><span class="av" id="ownerAv">AA</span><span><b id="owner"></b><br><span class="small" id="ownerTitle"></span></span></div><p id="subtitle" hidden></p>
@@ -257,7 +266,7 @@ const DEFAULT_CFG = {
   ].map((r,i)=>({id:i+1,text:r[0],label:r[1],group:r[2],floors:r[3]?r[3].split(',').map(x=>x.trim()):[]}))
 };
 
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.1';
 const DEFAULT_ABOUT = 'Send your finished works from site. The IR requests are prepared at the Mechanical Technical Office with the official Document Control format and drawings, and you can follow every request in History.';
 let cfg = S.get('cfg', DEFAULT_CFG);
 const st = { villas: [], sel: {}, who: '', weight: '' };   // sel: typeId -> [floors]
@@ -271,10 +280,11 @@ function go(p){
   ['new','open','c','his','set','prog'].forEach(x=>$('p-'+x).classList.toggle('on',x===p));
   IR_PAGES.forEach(x=>$('s-'+x).classList.toggle('on',x===p));
   $('n-ir').classList.toggle('on', IR_PAGES.includes(p)); ['open','prog','set'].forEach(x=>$('n-'+x).classList.toggle('on',x===p));
-  $('irTabs').classList.toggle('on', IR_PAGES.includes(p)); $('prTabs').classList.toggle('on', p==='prog');
+  $('irTabs').classList.toggle('on', IR_PAGES.includes(p));
   window.scrollTo(0,0);
   if(p==='open'){ openSel=null; renderOpen(); loadOpen(false); }
-  if(p==='prog'){ renderProg(); loadProg(false); }
+  if(p==='prog'){ progPage = 'hub'; renderProg(); loadProg(false); loadVil(); }
+  if(p==='set'||p==='c') renderPush();
   if(p==='his'){ renderQueue(); loadHistory(); }
   if(p==='c') loadNotices(false);
 }
@@ -588,22 +598,75 @@ async function loadOpen(manual){
   }
   if($('p-open').classList.contains('on')) renderOpen();
 }
+/* ---------------- villa progress (made by the office PC twice a day) ----------------
+   vil = { at, works:[[group, work, floor, [[civil item, must be finished]]]], civil:[names],
+           villas:{ "48":[state of every work, state of every civil item, type, mirror, sea view] } }
+   state: A B finished, C D came back, P sent, O open work, N not open yet.   civil: 2 finished, 1 started, 0 nothing */
+let vil = S.get('vil', null), vilErr = '', vilSel = S.get('vilSel', '');
+const vilKey = t => { t = String(t).trim().toUpperCase().replace(/^0+(?=\d)/,''); return vil && !vil.villas[t] && vil.villas[t.replace(/^(\d+)([AB])$/,'$1/$2')] ? t.replace(/^(\d+)([AB])$/,'$1/$2') : t; };
+function villaGroups(v){
+  const g = {open:[], sent:[], done:[], later:[]};
+  vil.works.forEach((w,i)=>{
+    const s = v[0][i], name = w[1] + (w[2] ? ', ' + w[2].toLowerCase() : '');
+    const miss = w[3].filter(n=>v[1][n[0]]!=='2' && (n[1] || v[1][n[0]]==='0')).map(n=>vil.civil[n[0]]);
+    g[s==='O' ? 'open' : s==='N' ? 'later' : 'AB'.includes(s) ? 'done' : 'sent'].push({g:w[0], name, s, miss});
+  });
+  return g;
+}
+function villaHtml(){
+  const ask = `<div class="row vask"><input type="text" id="vilIn" inputmode="numeric" placeholder="Villa number" aria-label="Villa number" value="${esc(vilSel)}"><button class="btn" id="vilGo">Show</button></div>`;
+  if(!vil) return ask + '<div class="empty">The office has not sent the villas yet.</div>';
+  if(!vilSel) return ask + '<div class="empty">Write a villa number to see its finished and open work.</div>';
+  const v = vil.villas[vilSel];
+  if(!v) return ask + `<div class="empty">No information for villa ${esc(vilSel)} in the office report.</div>`;
+  const g = villaGroups(v), pair = (VILLAS.p||{})[vilSel.replace('/','')], p = prog && prog.value && prog.value.villas ? prog.value.villas[vilSel] : null;
+  const list = (title, cls, rows, right) => rows.length ? `<h3 class="vg ${cls}">${title}<i>${rows.length}</i></h3><ul class="vl">` + rows.map(r=>`<li data-g="${esc(r.g)}"><span>${esc(r.name)}${right && right(r) ? `<small>${esc(right(r))}</small>` : ''}</span>${r.s==='C'||r.s==='D' ? `<em>Code ${r.s}</em>` : ''}</li>`).join('') + '</ul>' : '';
+  const low = m => /^(S\.O\.G|IR)/.test(m) ? m : m.charAt(0).toLowerCase() + m.slice(1);
+  const why = r => r.miss.length ? 'Waiting for ' + r.miss.slice(0,3).map(low).join(', ') + (r.miss.length>3 ? ` and ${r.miss.length-3} more` : '') : '';
+  return ask + `<div class="vhead"><h2>Villa ${esc(vilSel)}</h2>${pair ? `<span class="small">Pair: ${esc(pair)}</span>` : ''}</div>
+    <dl class="facts"><div><dt>Type</dt><dd>${esc(v[2]||'-')}</dd></div><div><dt>Mirror</dt><dd>${v[3]?'Yes':'No'}</dd></div><div><dt>Sea view</dt><dd>${v[4]?'Yes':'No'}</dd></div></dl>
+    ${p===null||p===undefined ? '' : `<div class="pr vp"><p><span>Mechanical work done</span><b>${num(p)<10 ? +num(p).toFixed(1) : Math.round(num(p))}%</b></p><div class="pipe"><i style="width:${Math.min(100,num(p))}%"></i></div></div>`}
+    ${g.open.length ? '' : '<p class="hint" style="margin-top:14px">No open work in this villa now.</p>'}
+    ${list('Open now','o',g.open)}${list('IR sent, not approved yet','s',g.sent,r=>r.s==='P'?'No reply yet':'')}${list('Finished','d',g.done)}${list('Not open yet','n',g.later,why)}`;
+}
+function wireVilla(box){
+  const i = $('vilIn'); if(!i) return;
+  const f = ()=>{ vilSel = vilKey(i.value); S.set('vilSel', vilSel); i.blur(); renderProg(); window.scrollTo(0,0); };
+  $('vilGo').onclick = f; i.onkeydown = e=>{ if(e.key==='Enter') f(); }; i.onfocus = ()=>i.select();
+}
+async function loadVil(){
+  try{ const j = await api({action:'villas', pin:S.get('pin','')}); vil = j.data || null; vilErr = ''; S.set('vil', vil); }
+  catch(e){ vilErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message; if(pinError(e)){ vil = null; S.set('vil', null); } }
+  // an answer that arrives while a number is being typed never wipes it
+  if((progPage==='villa'||progPage==='hub') && $('p-prog').classList.contains('on') && document.activeElement !== $('vilIn')) renderProg();
+}
 /* ---------------- progress (made by the office PC twice a day) ----------------
    prog = { at, month, value:{budget, done, month, months:[{month,value}], items:[{name,done,budget}]},
             contractors:{month:{quantity:[{name,value}], quality:[..]}, all:{..}} } */
-let prog = S.get('prog', null), progErr = '', progPage = 'val', progSpan = 'month', progFloor = 'Ground Floor';
+let prog = S.get('prog', null), progErr = '', progPage = 'hub', progSpan = 'month', progFloor = 'Ground Floor';
 const LEVELS = [['Roof', /roof/i], ['First Floor', /^first/i], ['Ground Floor', /^ground/i], ['Below ground', /below sog/i], ['Outside the villa', /./]];
 const num = v => Number(v) || 0;
 const mil = v => (num(v)/1e6).toFixed(num(v) < 1e6 ? 2 : 1);
 const pct = (a,b) => { const p = num(b) ? 100*num(a)/num(b) : 0; return (p && p < 10 ? p.toFixed(1) : Math.round(p)) + '%'; };
 const monthName = (m, style) => new Date(m + '-15').toLocaleDateString('en-GB', {month: style || 'short'});
-function progTab(t){ progPage = t; renderProg(); window.scrollTo(0,0); }
+const PROG = {val:'Financial', con:'Contractors', villa:'Villa progress'};
+function progTab(t){ if(t!=='hub' && progPage==='hub') history.pushState({prog:1}, ''); progPage = t; renderProg(); window.scrollTo(0,0); }
+window.addEventListener('popstate', ()=>{ if(progPage!=='hub'){ progPage = 'hub'; if($('p-prog').classList.contains('on')){ renderProg(); window.scrollTo(0,0); } } });
+function hubHtml(){
+  const c = prog && prog.contractors && prog.contractors.month, best = c && c.quantity[0], open = vil ? Object.values(vil.villas).filter(v=>v[0].includes('O')).length : 0;
+  const row = (k, text) => `<button class="hub" data-go="${k}"><span><b>${PROG[k]}</b><small>${text}</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  return '<h2 class="sub" style="margin-top:0">Progress</h2>' + row('val', prog && prog.value ? `${mil(prog.value.done)} million done, ${mil(prog.value.month)} in ${monthName(prog.month,'long')}` : 'Value of the work done')
+    + row('con', best ? `First in ${monthName(prog.month,'long')}: <bdi>${esc(best.name)}</bdi>` : 'Ranking by amount and quality') + row('villa', open ? `${open} villas have open work now` : 'Finished and open work of one villa');
+}
+function updated(at){ const d = new Date(at); return `<p class="small" style="margin:18px 0 10px">Updated ${isNaN(d) ? esc(at) : d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</p>`; }
 function renderProg(){
-  $('t-val').classList.toggle('on', progPage==='val'); $('t-con').classList.toggle('on', progPage==='con');
-  const box = $('progBox'), bar = progErr ? staleBar(progErr) : '';
-  if(!prog || !prog.value){ box.innerHTML = bar || '<div class="empty">The office has not sent the progress yet.</div>'; return; }
-  const d = new Date(prog.at), upd = `<p class="small" style="margin:18px 0 10px">Updated ${isNaN(d) ? esc(prog.at) : d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</p>`;
-  box.innerHTML = bar + (progPage==='val' ? valueHtml() : contractorsHtml()) + upd;
+  const box = $('progBox'), err = progPage==='villa' ? vilErr : progErr || (progPage==='hub' ? vilErr : '');
+  const bar = (progPage==='hub' ? '' : `<button class="backb" id="progBack"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${PROG[progPage]}</button>`) + (err ? staleBar(err) : '');
+  const back = ()=>{ const b = $('progBack'); if(b) b.onclick = ()=>{ if(history.state && history.state.prog) history.back(); else progTab('hub'); }; };
+  if(progPage==='hub'){ box.innerHTML = bar + hubHtml(); box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>progTab(b.dataset.go)); return; }
+  if(progPage==='villa'){ box.innerHTML = bar + villaHtml() + (vil && vilSel && vil.villas[vilSel] ? updated(vil.at) : ''); wireVilla(box); back(); return; }
+  if(!prog || !prog.value){ box.innerHTML = err ? bar : bar + '<div class="empty">The office has not sent the progress yet.</div>'; back(); return; }
+  box.innerHTML = bar + (progPage==='val' ? valueHtml() : contractorsHtml()) + updated(prog.at); back();
   box.querySelectorAll('[data-lv]').forEach(g=>{ const f = ()=>{ progFloor = g.dataset.lv; renderProg(); };
     g.onclick = f; g.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); f(); } }; });
   box.querySelectorAll('[data-span]').forEach(b=>b.onclick=()=>{ progSpan = b.dataset.span; renderProg(); });
@@ -644,6 +707,42 @@ async function loadProg(manual){
   catch(e){ progErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message; if(pinError(e)){ prog = null; S.set('prog', null); } }
   if($('p-prog').classList.contains('on')) renderProg();
 }
+/* ---------------- notifications (arrive even when the app is closed) ---------------- */
+const PUSH_KEY = 'BP73WNiRw34aEcARG-3blajN7i_ent9pAEJz_kvGmobV1KL5Z_9cIz7X81csvnzDHo7_knS7dGySMQJm9apyMfg';
+const pushReady = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const iPhone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const worker = () => Promise.race([navigator.serviceWorker.ready, new Promise((_,no)=>setTimeout(()=>no(new Error('Close the app, open it again and retry')), 8000))]);
+async function pushState(){
+  if(!pushReady()) return iPhone() ? 'home' : 'no';
+  if(Notification.permission === 'denied') return 'blocked';
+  if(Notification.permission !== 'granted') return 'off';
+  try{ return await (await worker()).pushManager.getSubscription() ? 'on' : 'off'; }catch(e){ return 'off'; }
+}
+async function renderPush(){
+  const s = await pushState(), t = {
+    on:'On. A new code C reaches this phone even when the app is closed.', off:'Get a message as soon as an IR comes back with code C, even when the app is closed.',
+    blocked:'Notifications are blocked for this site. Allow them in the phone settings, then open the app again.',
+    home:'On iPhone, first add the app to the Home Screen: Share, then Add to Home Screen. Open it from there and come back here.', no:'This browser cannot receive notifications. Open the app in Chrome.'}[s];
+  $('pushBox').innerHTML = `<h2>Notifications</h2><p class="hint" style="margin:6px 0 12px">${t}</p>` + (s==='off' ? '<button class="btn" onclick="pushOn()">Turn on notifications</button>' : '');
+  $('pushAsk').innerHTML = s==='off' && url() && url()!=='demo' ? `<div class="flag ask"><p>${t}</p><button class="btn" onclick="pushOn()">Turn on</button></div>` : '';
+}
+async function pushSave(sub){ await api({}, {action:'subscribe', pin:S.get('pin',''), by:(S.get('name','')||'').trim(), sub:sub.toJSON()}); S.set('pushFor', pushStamp(sub)); }
+const pushStamp = sub => sub.endpoint + '|' + (S.get('name','')||'').trim();
+async function pushOn(){
+  try{
+    if(await Notification.requestPermission() !== 'granted'){ renderPush(); return; }
+    const pm = (await worker()).pushManager, key = Uint8Array.from(atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/')), c=>c.charCodeAt(0));
+    const sub = await pm.getSubscription() || await pm.subscribe({userVisibleOnly:true, applicationServerKey:key});
+    try{ await pushSave(sub); }catch(e){ await sub.unsubscribe(); throw e; }      // never show "On" when the office does not know this phone
+    toast('Notifications are on');
+  }catch(e){ toast(e.message, 5000); }
+  renderPush();
+}
+async function pushKeep(){                     // the phone may change its address or the engineer his name: tell the office
+  try{ if(!pushReady() || Notification.permission!=='granted' || !url() || url()==='demo') return;
+    const sub = await (await worker()).pushManager.getSubscription(); if(sub && S.get('pushFor','') !== pushStamp(sub)) await pushSave(sub); }catch(e){}
+}
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e=>{ if(e.data==='c') go('c'); });
 
 function askSheet(title, text, yes){
   return new Promise(res=>{
@@ -667,7 +766,7 @@ async function answer(irno, response){
 /* ---------------- settings ---------------- */
 function fillSettings(){ $('sName').value=S.get('name',''); $('sUrl').value=url(); $('sPin').value=S.get('pin',''); }
 function saveSettings(){ S.set('name',$('sName').value.trim()); const u=$('sUrl').value.trim(); S.set('url', u===DEFAULT_URL ? '' : u); $('sUrl').value=url(); S.set('pin',$('sPin').value.trim());
-  toast('Saved'); nativeSync(); loadConfig(true); loadNotices(false); }
+  toast('Saved'); nativeSync(); pushKeep(); loadConfig(true); loadNotices(false); }
 /* the phone app checks for new C items in the background (notification) with the same settings */
 function nativeSync(){ try{ if(window.Android) Android.saveConfig(url(), S.get('pin',''), (S.get('name','')||'').trim()); }catch(e){} }
 
@@ -680,6 +779,7 @@ function demoApi(params, body){
     {group:'Water Supply', work:'Water Supply Piping Inside Toilets', floor:'Ground Floor', villas:['5','6','10','11','13','46','47']},{group:'Water Supply', work:'Water Supply Piping Inside Toilets', floor:'First Floor', villas:['5','6','10']},
     {group:'Fixtures & Drains', work:'Floor Drains', floor:'Ground Floor', villas:[]}]});
   if (params.action==='progress') return Promise.resolve({ok:true, data:S.get('demoProg', null)});
+  if (params.action==='villas') return Promise.resolve({ok:true, data:S.get('demoVil', null)});
   if (params.action==='history') return Promise.resolve({ok:true, rows});
   const dn = S.get('demoNotices', [
     {irno:'PEG-1202-CP2C-CN-SH-CIR-MECH-09278-Rev00', villa:'85', type:'Installation and Testing of Drainage Piping Network Inside Ground Floor Toilets', floor:'', code:'C', comment:'Slope not as per drawing', response:''},
@@ -693,7 +793,7 @@ function demoApi(params, body){
 function net(){ $('net').textContent = navigator.onLine ? '' : 'Offline'; $('net').classList.toggle('off', !navigator.onLine); if(navigator.onLine) flush(); }
 window.addEventListener('online', net); window.addEventListener('offline', net);
 fillSettings(); applyCfg(); renderVillas(); setQueue(queue()); net(); loadConfig(false);
-renderNotices(); loadNotices(false); nativeSync();
+renderNotices(); loadNotices(false); nativeSync(); pushKeep(); if(location.hash==='#c'){ history.replaceState(null,'',location.pathname); go('c'); }
 setInterval(()=>{ if(navigator.onLine){ loadNotices(false); flush(); } }, 60000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadNotices(false); });
 </script>
