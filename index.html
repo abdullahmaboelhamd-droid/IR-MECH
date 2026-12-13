@@ -129,6 +129,86 @@
   .mz{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px} .mz button{width:46px;height:46px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:22px;font-weight:600;line-height:1;cursor:pointer} .mz button:last-child{font-size:14px}
   .mkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0;font-size:13.5px} .mkey .mk{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit} .mk::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--muted);margin-right:7px;vertical-align:-2px} .mk.open::before{background:#f08a4c}.mk.done::before{background:#35b37e}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-color-scheme:light){:root{--bg:#f2f6f6;--brand:#006d69;--brandSoft:#def3ee;--head:#103943;--ink:#103740;--line:#dce7e7}}
+@media(prefers-color-scheme:dark){:root{--card:#132c33}}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif}
+.top-bar{box-shadow:0 3px 14px #002a3212}
+.id h1{letter-spacing:-.6px}
+.id h1 small{display:block;color:#ace3dc;font-size:10px;letter-spacing:1.6px;margin-top:5px}
+.card,.hub,.tile,.rail,.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 14px #0a303405}
+.card,.hub,.tcard{padding:16px;margin-bottom:12px}
+button{cursor:pointer;transition:background-color .16s,box-shadow .16s}
+button:hover:is(.tile,.hub,.tcard,.rail){border-color:var(--brand)}
+nav{box-shadow:0 -4px 24px #002a3208}
+nav button{font-size:12px;gap:4px;border-radius:13px}
+nav button.on{background:var(--brandSoft)}
+nav button.on svg{color:var(--brand)}
+nav button svg,.tile svg,.rail svg{width:22px;height:22px}
+#n-ir svg{background:#007c74;color:white;width:42px;height:42px;border-radius:15px;padding:9px;margin:-9px 0 0}
+#n-ir{order:3}#n-map{order:2}#n-his{order:4}#n-more{order:5}
+#n-open,#n-proj,#n-prog{display:none}
+.hero{background:linear-gradient(90deg,#062e39f5,#062e3990 45%,transparent 90%),url(type-T06.jpg) center 52%/cover;color:white;padding:24px;border-radius:22px;min-height:212px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hero small,.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
+.hero h2{font-size:34px;letter-spacing:-1px;color:white;line-height:1.3}
+.hero button{margin-top:22px;border:none;border-radius:30px;padding:11px 19px;background:white;color:#103943;font-weight:600}
+.dashTitle{font-size:19px;letter-spacing:-.45px;margin:23px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile,.rail{text-align:left;padding:16px;display:flex;align-items:center;gap:12px}
+.tile{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.tile b{font-size:26px;letter-spacing:-1px}
+.tile span{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.tile i,.rail i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--brandSoft);color:var(--brand)}
+.tile:nth-child(2) i{background:#fff0dc;color:#975300}
+.rail{font-weight:600;font-size:15px;padding:12px}
+.rail>svg{margin-left:auto;color:var(--muted);width:17px}
+.rails{display:grid;gap:10px}
+#homeDate{color:var(--muted);font-size:14px;margin-bottom:16px}
+#hello{font-size:24px;letter-spacing:-.7px}
+.mapw{overflow:hidden;border-radius:18px;margin:0;--mh:white;--mk:#12343a}
+#mapv{height:calc(100dvh - 325px)}
+.mv.open polygon,.mv.done polygon,.mv.dim polygon{fill:white}
+.mv.open polygon{stroke:#d86b2a;stroke-width:1.1}
+.mv.done polygon{stroke:#148960;stroke-width:1.1}
+.mv.hit polygon,.mv:hover polygon{stroke:#008e94;stroke-width:2.5;opacity:1}
+.mv.hit text{opacity:1}
+.mk.open:before,.mk.done:before{background:white;border:2px solid #d86b2a}
+.mk.done:before{border-color:#148960}
+.mfind,.mz{filter:drop-shadow(0 4px 8px #002a3222)}
+#villaPanel:empty{display:none}
+#villaPanel{padding:16px;background:var(--card);border-radius:18px;box-shadow:0 4px 30px #001c3333}
+#villaPanel .photo{max-height:220px}
+#villaPanel .btn{width:100%;margin:12px 0 0}
+#villaPanel .closePanel{float:right;border:0;border-radius:50%;background:var(--soft);height:36px;width:36px;font-size:22px}
+@media(max-width:949px){#villaPanel{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:12px;right:12px;max-height:56dvh;overflow:auto;z-index:4}#villaPanel .photo{float:left;width:90px;height:70px;margin:0 12px 12px 0}#villaPanel .facts{clear:both}}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}.rails{grid-template-columns:1fr 1fr}.hero{min-height:260px;padding:36px}.hero h2{font-size:44px}}
+@media(min-width:950px){
+body{padding:0 0 44px 214px}
+.top-in,main{max-width:1200px}
+.top-bar,main{padding-inline:32px}
+nav{top:0;right:auto;width:214px;flex-direction:column;justify-content:flex-start;padding:26px 14px;gap:7px;border-right:1px solid var(--line)}
+nav:before{content:'SOUTHMED  /  V1-C';font-size:12px;letter-spacing:2px;font-weight:bold;margin:0 10px 28px}
+nav button,#n-open,#n-proj,#n-prog{display:flex;flex:none;flex-direction:row;justify-content:flex-start;gap:14px;padding:0 16px;font-size:15px;min-height:50px}
+#n-open,#n-proj,#n-prog{order:4}
+#n-ir svg{margin:0;width:28px;height:28px;padding:4px;border-radius:8px}
+#p-new,#p-set,#p-his,#p-c,#p-news,main:has(.vhead):not(:has(#mapv)){max-width:850px;margin:auto}
+#mapv{height:calc(100dvh - 265px)}
+.mapLayout:has(#villaPanel:not(:empty)){display:grid;grid-template-columns:1fr 290px;gap:16px;align-items:start}
+#villaPanel{box-shadow:none;border:1px solid var(--line)}
+.hero{background-position:center 51%;min-height:285px}
+}
+@media(max-width:380px){.tile{padding:12px}.tile span{font-size:13px}.hero{padding:18px}nav button{font-size:11px}}
+
+@media(max-width:949px){
+#villaPanel:not(:empty){position:static;margin-top:8px;max-height:none;padding:12px;display:grid;grid-template-columns:70px 1fr 36px;gap:6px 12px;align-items:center;box-shadow:none}
+#villaPanel .photo{grid-area:1/1/3/2;width:70px;height:58px;margin:0}
+#villaPanel .closePanel{grid-area:1/3/3/4}
+#villaPanel h2{grid-area:1/2;font-size:19px}
+#villaPanel p{grid-area:2/2;font-size:12px}
+#villaPanel .facts{grid-column:1/-1;margin:0;padding:6px}
+#villaPanel .btn{grid-area:4/1/5/4;width:49%;margin:0;padding:6px;font-size:14px;min-height:42px}
+#villaPanel .ghost{justify-self:end}
+.mapLayout:has(#villaPanel:not(:empty)) #mapv{height:calc(100dvh - 520px);min-height:235px}
+}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -141,11 +221,20 @@
 </head>
 <body>
 <header class="top-bar"><div class="top-in">
-  <div class="id"><svg class="logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0f5566"/><path d="M376 150H214a53 53 0 0 0 0 106h84a53 53 0 0 1 0 106H136" fill="none" stroke="#fff" stroke-width="66"/><path d="M366 98h34v104h-34zM112 310h34v104h-34z" fill="#f06a30"/></svg><h1>SouthMech</h1><span class="net" id="net"></span><button class="gear news" id="n-news" onclick="go('news')" aria-label="News"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v4h3l9 5V5L7 10zM19.5 9.5a4 4 0 0 1 0 5M8 14.5V19h3v-3"/></svg><i id="newsN" style="display:none">0</i></button><button class="gear" id="n-set" onclick="go('set')" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="id"><svg class="logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0f5566"/><path d="M376 150H214a53 53 0 0 0 0 106h84a53 53 0 0 1 0 106H136" fill="none" stroke="#fff" stroke-width="66"/><path d="M366 98h34v104h-34zM112 310h34v104h-34z" fill="#f06a30"/></svg><h1>SouthMech<small>SOUTHMED · V1-C</small></h1><span class="net" id="net"></span><button class="gear news" id="n-news" onclick="go('news')" aria-label="News"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v4h3l9 5V5L7 10zM19.5 9.5a4 4 0 0 1 0 5M8 14.5V19h3v-3"/></svg><i id="newsN" style="display:none">0</i></button><button class="gear" id="n-set" onclick="go('set')" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div class="tabs on" id="irTabs"><button class="on" id="s-new" onclick="go('new')">Create</button><button id="s-his" onclick="go('his')">History<i id="qBadge" style="display:none">0</i></button><button id="s-c" onclick="go('c')">Code C<i id="cBadge" style="display:none">0</i></button></div>
 </div></header>
 
 <main>
+<section class="page" id="p-home">
+<h2 id="hello"></h2><p id="homeDate"></p>
+<div class="hero"><small>SouthMED &nbsp; / &nbsp; Mechanical</small><h2>Plateau C</h2><span>V1-C &nbsp; · &nbsp; North Coast</span><button onclick="jump('map')">Explore map &nbsp; ↗</button></div>
+<h2 class="dashTitle">Project overview</h2><div id="metrics" class="tiles"></div>
+<p class="small" style="margin-top:10px" id="snapshot"></p>
+<h2 class="dashTitle">Quick actions</h2><div class="rails" id="actions"></div>
+<h2 class="dashTitle">Recent activity</h2><div class="rails" id="recent"></div>
+</section>
+<section class="page" id="p-more"><h2 class="dashTitle">More</h2><div class="rails" id="menu"></div></section>
   <!-- ======================= NEW ======================= -->
   <section class="page on" id="p-new">
     <div class="card" id="setupCard" style="display:none">
@@ -298,9 +387,10 @@ function toast(msg, ms=2600){ const t=$('toast'); t.textContent=msg; t.classList
 const IR_PAGES = ['new','his','c']; let irPage = 'new';
 function showPage(p){
   if(IR_PAGES.includes(p)) irPage = p;
-  ['new','open','c','his','set','prog','proj','news'].forEach(x=>$('p-'+x).classList.toggle('on',x===p));
+  ['home','more','new','open','c','his','set','prog','proj','news'].forEach(x=>$('p-'+x).classList.toggle('on',x===p));
   IR_PAGES.forEach(x=>$('s-'+x).classList.toggle('on',x===p));
-  $('n-ir').classList.toggle('on', IR_PAGES.includes(p)); ['open','prog','proj','set','news'].forEach(x=>$('n-'+x).classList.toggle('on',x===p));
+  for(const k of ['home','more','map','his','ir']) $('n-'+k).classList.toggle('on',k===(p==='new'?'ir':p==='c'?'more':p));
+  if(p==='home')refreshHome(); ['open','prog','proj','set','news'].forEach(x=>$('n-'+x).classList.toggle('on',x===p));
   $('irTabs').classList.toggle('on', IR_PAGES.includes(p));
 }
 function go(p){
@@ -455,7 +545,7 @@ async function loadConfig(manual){
 
 /* offline queue: a send that fails is kept and sent again later */
 function queue(){ return S.get('queue', []); }
-function setQueue(q){ S.set('queue', q); const b=$('qBadge'); b.style.display=q.length?'inline':'none'; b.textContent=q.length; }
+function setQueue(q){ S.set('queue', q); const b=$('qBadge'); b.style.display=q.length?'inline':'none'; b.textContent=q.length; if($('p-home').classList.contains('on'))homeStats(); }
 let flushing = false;
 async function flush(){
   if (flushing) return; flushing = true;
@@ -549,7 +639,7 @@ function workText(type, floor){
 let notices = S.get('notices', []);
 function renderNotices(){
   const open = notices.filter(n=>!n.response);
-  const b = $('cBadge'); [b,$('nBadge')].forEach(x=>{ x.style.display = open.length ? 'inline' : 'none'; x.textContent = open.length; });
+  homeStats(); const b = $('cBadge'); [b,$('nBadge')].forEach(x=>{ x.style.display = open.length ? 'inline' : 'none'; x.textContent = open.length; });
   if(!notices.length){ $('notices').innerHTML = '<div class="empty">No IRs with code C for you.</div>'; return; }
   $('notices').innerHTML = notices.map(n=>{
     let state = '';
@@ -639,6 +729,8 @@ window.addEventListener('popstate', ()=>{ const c = history.state;
 const hubRow = (k, text, title) => `<button class="hub" data-go="${k}"><span><b>${title||TITLES[k]}</b><small>${text}</small></span>${ICON.next}</button>`;
 function renderSub(){
   const box = subBox(), v = cur.v;
+  $('n-map').classList.toggle('on',v==='map');
+  $('n-proj').classList.toggle('on',cur.p==='proj'&&v!=='map');
   const err = v==='hub' ? (cur.p==='prog' ? progErr || vilErr : projErr) : v==='villa' ? vilErr : v==='val'||v==='con' ? progErr : projErr;
   const bar = (v==='hub' ? '' : `<button class="backb" id="subBack">${ICON.back}${TITLES[v]}</button>`) + (err ? staleBar(err) : '');
   const page = {hub:()=>cur.p==='prog' ? hubHtml() : projHub(), villa:villaHtml, val:()=>moneyPage(valueHtml), con:()=>moneyPage(contractorsHtml), types:typesHtml, details:detailsHtml, bath:bathHtml, map:mapHtml}[v];
@@ -659,7 +751,7 @@ const factsHtml = v => `<dl class="facts"><div><dt>Type</dt><dd>${esc(v[2]||'-')
 const bathsOf = t => proj ? proj.baths.map((b,i)=>({...b, i})).filter(b=>b.type===t) : [];
 const rooms = list => list.reduce((s,b)=>s+(num(b.rooms)||1), 0);
 function projHub(){
-  return `<h2 class="sub" style="margin-top:0">Project</h2>` + hubRow('map', 'All the villas, coloured by their work')
+  return `<h2 class="sub" style="margin-top:0">Project</h2>` + hubRow('map', 'Villa search, work status and sea views')
     + hubRow('types', `${TYPES.length} types: photos, bathrooms, AC and pantry`);
 }
 function typesHtml(){
@@ -703,7 +795,7 @@ async function loadProj(){
     if(proj && proj.map){ siteMap = proj.map; S.set('map', siteMap); if(cur.v==='map' && onSub()) renderSub(); } else if(proj && !proj.mapV){ siteMap = null; S.set('map', null); }
     if(proj) delete proj.map; S.set('proj', proj); }
   catch(e){ projErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message; if(pinError(e)){ proj = siteMap = null; S.set('proj', null); S.set('map', null); } }
-  if(cur.p==='proj' && onSub() && cur.v!=='map') renderSub();
+  if(cur.p==='proj' && onSub() && (cur.v!=='map'||!siteMap)) renderSub();
 }
 
 /* ---------------- site map: drawn lines, so it stays sharp at any zoom ----------------
@@ -719,10 +811,10 @@ function mapHtml(){
   const ring = w => `<path d="${edge}" stroke-width="${2*w}"/>` + (m.edge||[]).map(id=>`<polygon points="${esc(m.villas[id][2])}" stroke-width="${2*(w+8)}"/>`).join('');
   const draw = m.layers.map(([n,d])=> n==='roadb' ? `<path class="l-roadb" d="${esc(d)}"/><path class="l-road" d="${esc(d)}"/>` : `<path class="l-${esc(n)}" d="${esc(d)}"/>`).join('');
   return `<div class="seg" style="margin:0 0 10px">${seg('all','All')}${seg('open','Open work')}${seg('sea','Sea view')}</div>
-    <div class="mapw"><div id="mapv"><svg id="map" preserveAspectRatio="none" role="group" aria-label="Site map"><clipPath id="siteClip"><path d="${edge}"/></clipPath><g class="zshade">${[26,20,14,9].map(w=>`<g>${ring(w)}</g>`).join('')}</g><g class="zline">${ring(4.6)}</g><g class="zrim">${ring(3.4)}</g><g class="zpad">${ring(0)}</g><g clip-path="url(#siteClip)">${draw}</g>${Object.entries(m.villas).map(([id,q])=>`<g class="mv ${mapState(id)}${keep(id)?'':' dim'}${mapHit===id?' hit':''}" data-id="${esc(id)}"><polygon points="${esc(q[2])}"/><text x="${num(q[0])}" y="${num(q[1])}" font-size="${num(q[3])*(id.length>3 ? .68 : 1)}" dy=".35em">${esc(id)}</text></g>`).join('')}</svg></div>
+    <div class="mapLayout"><div class="mapw"><div id="mapv"><svg id="map" preserveAspectRatio="none" role="group" aria-label="Site map"><clipPath id="siteClip"><path d="${edge}"/></clipPath><g class="zshade">${[26,20,14,9].map(w=>`<g>${ring(w)}</g>`).join('')}</g><g class="zline">${ring(4.6)}</g><g class="zrim">${ring(3.4)}</g><g class="zpad">${ring(0)}</g><g clip-path="url(#siteClip)">${draw}</g>${Object.entries(m.villas).map(([id,q])=>`<g class="mv ${mapState(id)}${keep(id)?'':' dim'}${mapHit===id?' hit':''}" data-id="${esc(id)}"><polygon points="${esc(q[2])}"/><text x="${num(q[0])}" y="${num(q[1])}" font-size="${num(q[3])*(id.length>3 ? .68 : 1)}" dy=".35em">${esc(id)}</text></g>`).join('')}</svg></div>
     <div class="mfind"><input type="text" inputmode="numeric" id="mapIn" placeholder="Villa number" aria-label="Villa number"><button class="btn" id="mapGo">Find</button></div>
     <div class="mz"><button data-z="0.55" aria-label="Zoom in">+</button><button data-z="1.8" aria-label="Zoom out">&minus;</button><button data-z="0" aria-label="Show the whole site">All</button></div></div>
-    <p class="mkey"><span class="mk done">No open work</span><span class="mk open">Open work</span><span class="mk">Not opened yet</span></p>`;
+    <aside id="villaPanel"></aside></div><p class="mkey"><span class="mk done">No open work</span><span class="mk open">Open work</span><span class="mk">Not opened yet</span></p>`;
 }
 function wireMap(box){
   const svg = $('map'), pane = $('mapv'); if(!svg) return;
@@ -743,7 +835,7 @@ function wireMap(box){
     clearTimeout(rest); if(k>3 || bare(dx,b.width) || bare(dy,b.height)) draw(); else rest = setTimeout(draw, 160); };
   const later = () => { if(!busy) busy = requestAnimationFrame(move); };
   const zoom = (f, cx, cy) => { const s = Math.min(max, Math.max(min, mapCam.s*f)); mapCam = {s, x:mapCam.x+cx*(mapCam.s-s), y:mapCam.y+cy*(mapCam.s-s)}; later(); };
-  if(!mapCam) mapCam = fit(true); draw();
+  if(!mapCam) mapCam = fit(); draw(); if(window.ResizeObserver){const observer=new ResizeObserver(()=>{if(!pane.isConnected){observer.disconnect();return}draw()}); observer.observe(pane);}
   pane.onpointerdown = e => { if(!pts.size) moved = 0; pts.set(e.pointerId, [e.clientX, e.clientY]); pane.setPointerCapture(e.pointerId); if(document.activeElement===$('mapIn')) $('mapIn').blur(); };
   pane.onpointermove = e => { const o = pts.get(e.pointerId); if(!o) return; const n = [e.clientX, e.clientY];
     if(pts.size===1){ moved += Math.hypot(n[0]-o[0], n[1]-o[1]); mapCam = {...mapCam, x:mapCam.x-(n[0]-o[0])*mapCam.s, y:mapCam.y-(n[1]-o[1])*mapCam.s}; later(); }
@@ -751,14 +843,14 @@ function wireMap(box){
       mapCam = {...mapCam, x:mapCam.x-(n[0]-o[0])/2*mapCam.s, y:mapCam.y-(n[1]-o[1])/2*mapCam.s}; zoom(d(o)/d(n), (n[0]+p[0])/2-b.left, (n[1]+p[1])/2-b.top); }
     pts.set(e.pointerId, n); };
   pane.onpointerup = e => { const tap = pts.size===1 && moved<9; pts.delete(e.pointerId);
-    if(tap){ const g = document.elementFromPoint(e.clientX, e.clientY), v = g && g.closest('.mv'); if(v) openView('villa', v.dataset.id); } };
+    if(tap){ const g = document.elementFromPoint(e.clientX, e.clientY), v = g && g.closest('.mv'); if(v){ $('mapIn').value=v.dataset.id; find(); } } };
   pane.onpointercancel = e => pts.delete(e.pointerId);
   pane.onwheel = e => { e.preventDefault(); const b = r(); zoom(e.deltaY>0?1.2:1/1.2, e.clientX-b.left, e.clientY-b.top); };
-  box.querySelectorAll('[data-z]').forEach(b=>b.onclick = ()=>{ const f = num(b.dataset.z), c = r(); if(f) zoom(f, c.width/2, c.height/2); else { mapCam = fit(); later(); } });
+  box.querySelectorAll('[data-z]').forEach(b=>b.onclick = ()=>{ const f = num(b.dataset.z), c = r(); if(!f){$('villaPanel').innerHTML='';mapHit='';box.querySelectorAll('.mv.hit').forEach(x=>x.classList.remove('hit'))} if(f) zoom(f, c.width/2, c.height/2); else { mapCam = fit(); later(); } });
   box.querySelectorAll('[data-show]').forEach(b=>b.onclick = ()=>{ mapShow = b.dataset.show; renderSub(); });
   const find = () => { const id = vilKey($('mapIn').value), q = m.villas[id], c = r(); $('mapIn').blur(); box.querySelectorAll('.mv.hit').forEach(g=>g.classList.remove('hit'));
     if(!q){ toast(id ? `Villa ${id} is not on the map` : 'Write a villa number'); return; }
-    mapHit = id; const s = .22; mapCam = {s, x:q[0]-c.width*s/2, y:q[1]-c.height*s/2}; [...box.querySelectorAll('.mv')].find(g=>g.dataset.id===id).classList.add('hit'); later(); };
+    mapHit = id; const s = .22; mapCam = {s, x:q[0]-c.width*s/2, y:q[1]-c.height*s/2}; [...box.querySelectorAll('.mv')].find(g=>g.dataset.id===id).classList.add('hit'); inspectVilla(id); mapCam.x=q[0]-r().width*s/2; mapCam.y=q[1]-r().height*s/2; later(); };
   $('mapGo').onclick = find; $('mapIn').onkeydown = e=>{ if(e.key==='Enter') find(); };
 }
 
@@ -805,12 +897,19 @@ function villaHtml(){
   const why = r => r.miss.length ? 'Waiting for ' + r.miss.slice(0,3).map(low).join(', ') + (r.miss.length>3 ? ` and ${r.miss.length-3} more` : '') : '';
   return ask + photo(v[2], v[3]) + `<div class="vhead"><h2>Villa ${esc(id)}</h2>${pair ? `<span class="small">Pair: ${esc(pair)}</span>` : ''}</div>
     ${factsHtml(v)}
+    <button class="btn wide" id="villaIR">+ Add villa to IR</button>
     <button class="btn ghost wide" data-go="details" data-a="${esc(id)}">Villa details</button>
     ${p===null||p===undefined ? '' : `<div class="pr vp"><p><span>Mechanical work done</span><b>${num(p)<10 ? +num(p).toFixed(1) : Math.round(num(p))}%</b></p><div class="pipe"><i style="width:${Math.min(100,num(p))}%"></i></div></div>`}
     ${g.open.length ? '' : '<p class="hint" style="margin-top:14px">No open work in this villa now.</p>'}
     ${list('Open now','o',g.open)}${list('IR sent, not approved yet','s',g.sent,r=>r.s==='P'?'No reply yet':'')}${list('Finished','d',g.done)}${list('Not open yet','n',g.later,why)}${updated(vil.at)}`;
 }
 function wireVilla(box){
+  if($('villaIR')) $('villaIR').onclick=()=>{
+    const n=cur.a.replace('/','');
+    if(!villaInfo(n).type){toast('Check this villa number in Create');return}
+    if(st.villas.length && !st.villas.includes(villaInfo(n).id) && !confirm('Add villa '+n+' to your current draft?'))return;
+    go('new');pushVilla(n);renderVillas();update();
+  };
   const i = $('vilIn'); if(!i) return;
   const f = ()=>{ cur = {...cur, a:vilKey(i.value)}; history.replaceState(cur, ''); i.blur(); renderSub(); window.scrollTo(0,0); };
   $('vilGo').onclick = f; i.onkeydown = e=>{ if(e.key==='Enter') f(); }; i.onfocus = ()=>i.select();
@@ -936,8 +1035,8 @@ async function answer(irno, response){
 
 /* ---------------- settings ---------------- */
 function fillSettings(){ $('sName').value=S.get('name',''); $('sUrl').value=url(); $('sPin').value=S.get('pin',''); }
-function saveSettings(){ S.set('name',$('sName').value.trim()); const u=$('sUrl').value.trim(); S.set('url', u===DEFAULT_URL ? '' : u); $('sUrl').value=url(); S.set('pin',$('sPin').value.trim());
-  toast('Saved'); nativeSync(); pushKeep(); loadConfig(true); loadNotices(false); }
+function saveSettings(){ if($('sName').value.trim()!==S.get('name','') || $('sPin').value.trim()!==S.get('pin','') || $('sUrl').value.trim()!==url()) S.set('hist',null); S.set('name',$('sName').value.trim()); const u=$('sUrl').value.trim(); S.set('url', u===DEFAULT_URL ? '' : u); $('sUrl').value=url(); S.set('pin',$('sPin').value.trim());
+  homeRefresh=0; toast('Saved'); nativeSync(); pushKeep(); loadConfig(true); loadNotices(false); }
 /* the phone app checks for new C items in the background (notification) with the same settings */
 function nativeSync(){ try{ if(window.Android) Android.saveConfig(url(), S.get('pin',''), (S.get('name','')||'').trim()); }catch(e){} }
 
@@ -965,7 +1064,68 @@ function demoApi(params, body){
 /* ---------------- start ---------------- */
 function net(){ $('net').textContent = navigator.onLine ? '' : 'Offline'; $('net').classList.toggle('off', !navigator.onLine); if(navigator.onLine) flush(); }
 window.addEventListener('online', net); window.addEventListener('offline', net);
-fillSettings(); applyCfg(); renderVillas(); setQueue(queue()); net(); loadConfig(false);
+const paths={
+home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',
+map:'M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21Z M9 3V18 M15 6V21',
+new:'M12 4V20M4 12H20',
+his:'M3 12A9 9 0 1 0 6 5L3 8M3 3V8H8M12 7V12L16 14',
+more:'M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z',
+c:'M6 3H15L19 7V21H6ZM12 9V13M12 17V16.9',
+open:'M4 5H20V21H4ZM9 3H15V7H9ZM8 14L11 17L16 11',
+prog:'M4 20V13M12 20V5M20 20V9',
+proj:'M3 20H21M5 20V4H15V20M15 10H20V20M9 9H11M9 14H11',
+news:'M3 10V15H7L18 20V5L7 10ZM7 15L9 21',
+set:'M3 7H10M14 7H21M3 17H14M18 17H21M10 5H14V9H10ZM14 15H18V19H14Z'
+};
+const glyph=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+function jump(k){
+  if(k==='map'){go('proj');openView('map')}
+  else if(k==='types'){go('proj');openView('types')}
+  else go(k)
+}
+function rail(k,label){return `<button class="rail" onclick="jump('${k}')"><i>${glyph(k==='types'?'proj':k)}</i>${label}${ICON.next}</button>`}
+function homeStats(){
+  const vs=Object.values(vil?.villas||{});
+  $('metrics').innerHTML=[['open',vs.length?vs.filter(v=>v[0].includes('O')).length:'–','Villas with open work'],['c',notices.filter(n=>!n.response).length,'Code C'],['his',queue().length,'Waiting to sync'],['map',Object.keys(siteMap?.villas||{}).length||'–','Mapped villas']].map(([k,n,l])=>`<button class="tile" onclick="jump('${k}')"><i>${glyph(k)}</i><b>${n}</b><span>${l}</span></button>`).join('');
+}
+function dashboard(){
+  const now=new Date(), name=S.get('name','').trim().split(' ')[0];
+  $('hello').textContent='Good '+(now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening')+(name?', '+name:'');
+  $('homeDate').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('snapshot').innerHTML=!S.get('pin','') && url()!=='demo' ? '<button class="btn ghost" onclick="go(&quot;set&quot;)">Set up your PIN</button>' : (vilErr||projErr ? 'Could not refresh project data. Check connection and PIN. ' : '')+(vil?.at?'Villa report · '+new Date(vil.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'');
+  homeStats();
+  $('actions').innerHTML=rail('new','Create IR')+rail('his','IR history')+rail('prog','Progress')+rail('types','Villa types');
+  $('recent').innerHTML=(S.get('hist',[])||[]).slice(0,3).map(r=>rail('his','Villa '+esc(r.villa)+' · '+esc(r.type))).join('')||'<p class="small">Open History to view your latest requests.</p>';
+}
+function inspectVilla(id){
+  const v=vil?.villas[id], el=$('villaPanel');
+  if(!v){openView('villa',id);return}
+  mapHit=id;
+  document.querySelectorAll('.mv').forEach(x=>x.classList.toggle('hit',x.dataset.id===id));
+  const g=villaGroups(v);
+  el.innerHTML='<button class="closePanel" aria-label="Close">×</button>'+photo(v[2],v[3])+'<h2>Villa '+esc(id)+'</h2><p class="small">'+g.open.length+' open · '+g.sent.length+' sent · '+g.done.length+' finished</p>'+factsHtml(v)+'<button class="btn">View work</button><button class="btn ghost">Villa details</button>';
+  const [close,work,details]=el.querySelectorAll('button');
+  close.onclick=()=>{el.innerHTML='';mapHit='';document.querySelectorAll('.mv.hit').forEach(x=>x.classList.remove('hit'))};
+  work.onclick=()=>openView('villa',id);details.onclick=()=>openView('details',id);
+}
+function buildUI(){
+  document.querySelector('nav').innerHTML=['home','map','new','his','more','open','prog','proj'].map((k,i)=>`<button id="n-${k==='new'?'ir':k}" onclick="jump('${k}')"><span class="badge">${glyph(k)}${k==='more'?'<i id="nBadge" style="display:none">0</i>':''}</span>${['Home','Map','New IR','History','More','Open work','Progress','Project'][i]}</button>`).join('');
+  $('menu').innerHTML=Object.entries({open:'Open work',c:'Code C',prog:'Progress',proj:'Project',news:'News',set:'Settings'}).map(([k,l])=>rail(k,l)).join('');
+  go('home')
+}
+
+let homeRefresh=0;
+function refreshHome(){
+  dashboard();
+  if(!navigator.onLine || (!S.get('pin','') && url()!=='demo') || Date.now()-homeRefresh<60000)return;
+  homeRefresh=Date.now();
+  Promise.all([loadVil(),loadProj(),...(S.get('name','').trim()?[loadHistory()]:[])]).then(()=>{
+    if($('p-home').classList.contains('on'))dashboard()
+  });
+}
+window.addEventListener('online',()=>{if($('p-home').classList.contains('on'))refreshHome()});
+
+buildUI(); fillSettings(); applyCfg(); renderVillas(); setQueue(queue()); net(); loadConfig(false);
 renderNotices(); loadNotices(false); nativeSync(); pushKeep(); newsBadge(); loadNews(); setInterval(()=>{ if(navigator.onLine && !document.hidden) loadNews(); }, 300000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadNews(); });
 if(['#c','#news'].includes(location.hash)){ const h = location.hash.slice(1); history.replaceState(null,'',location.pathname); go(h); }
