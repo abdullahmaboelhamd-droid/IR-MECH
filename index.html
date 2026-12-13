@@ -209,6 +209,22 @@ nav button,#n-open,#n-proj,#n-prog{display:flex;flex:none;flex-direction:row;jus
 #villaPanel .ghost{justify-self:end}
 .mapLayout:has(#villaPanel:not(:empty)) #mapv{height:calc(100dvh - 520px);min-height:235px}
 }
+#drawingDialog{width:min(920px,100vw);max-width:100vw;height:94dvh;max-height:100dvh;padding:0;border:0;border-radius:20px;background:var(--bg);color:var(--ink)}
+#drawingDialog[open]{display:flex;flex-direction:column}
+#drawingDialog::backdrop{background:#062e39ab}body:has(#drawingDialog[open]){overflow:hidden}
+.dHead,.dFile,.dTools,.dFilters{display:flex;align-items:center;gap:10px}
+.dHead{justify-content:space-between;background:var(--head);color:white;padding:12px 18px}
+.dHead h2{font-size:19px;color:white}.dHead button{border:none;border-radius:50%;background:#ffffff22;color:white;width:40px;height:40px;font-size:24px}
+#dBody,#dReader{overflow:auto;flex:1;padding:16px}
+#dReader:not([hidden]){display:flex;flex-direction:column;gap:10px}
+#dReader iframe{border:0;width:100%;flex:1;background:white}
+.dFile{padding:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;font-size:15px;overflow-wrap:anywhere}
+.dFile small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.dIcon,.dRev{flex:none;font-size:12px;font-weight:600}.dIcon{background:var(--brandSoft);color:var(--brand);padding:10px 7px;border-radius:10px}
+.dRev{margin-left:auto;text-align:right}.dFilters{margin:10px 0 18px}.dFilters select{flex:1;min-width:0;padding:10px 6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;min-height:44px}
+.dTools{flex-wrap:wrap}.dTools .btn{padding:10px;min-height:42px;font-size:14px;text-decoration:none}
+#villaPanel .mapDraw{grid-column:1/-1;width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);color:var(--brand);background:var(--brandSoft);margin-top:6px}
+@media(max-width:650px){#drawingDialog{height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#dBody,#dReader{padding:12px}#dList .tgrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -225,7 +241,7 @@ nav button,#n-open,#n-proj,#n-prog{display:flex;flex:none;flex-direction:row;jus
   <div class="tabs on" id="irTabs"><button class="on" id="s-new" onclick="go('new')">Create</button><button id="s-his" onclick="go('his')">History<i id="qBadge" style="display:none">0</i></button><button id="s-c" onclick="go('c')">Code C<i id="cBadge" style="display:none">0</i></button></div>
 </div></header>
 
-<main>
+<dialog id="drawingDialog" aria-labelledby="dTitle"><div class="dHead"><h2 id="dTitle">Approved drawings</h2><button aria-label="Close drawings" onclick="closeDrawings()">×</button></div><div id="dBody"></div><div id="dReader" hidden></div></dialog><main>
 <section class="page" id="p-home">
 <h2 id="hello"></h2><p id="homeDate"></p>
 <div class="hero"><small>SouthMED &nbsp; / &nbsp; Mechanical</small><h2>Plateau C</h2><span>V1-C &nbsp; · &nbsp; North Coast</span><button onclick="jump('map')">Explore map &nbsp; ↗</button></div>
@@ -268,6 +284,7 @@ nav button,#n-open,#n-proj,#n-prog{display:flex;flex:none;flex-direction:row;jus
       <div class="chips" id="weight"></div>
     </div>
 
+    <button id="previewPDF" class="btn ghost wide" onclick="drawingLibrary('',true)" hidden>Preview attachments</button>
     <div class="card sticky" id="sumCard">
       <div class="sum">
         <div><div class="big" id="count">0</div><div class="small" id="countTxt">IR requests ready</div>
@@ -506,7 +523,7 @@ function problems(){
 }
 function update(){
   const it = items(), pr = problems();
-  $('count').textContent = it.length;
+  $('previewPDF').hidden=!it.length; $('count').textContent = it.length;
   $('countTxt').textContent = pr.length ? 'Missing: ' + pr.join(', ') : (it.length===1?'IR request ready':'IR requests ready');
   $('sendBtn').disabled = !!pr.length || !it.length; $('sendBtn').style.opacity = $('sendBtn').disabled ? .45 : 1;
   const pv = $('preview'); pv.style.display = it.length && st.showPrev ? 'block' : 'none';
@@ -773,7 +790,7 @@ const total = a => a && a.some(known) ? a.reduce((s,x)=>s+num(x),0) : null;
 const floorOf = b => /roof/i.test(b.floor) ? 2 : /first/i.test(b.floor) ? 1 : 0;
 function detailsHtml(){
   const v = vil && vil.villas[cur.a], t = v ? v[2] : cur.a, info = proj && proj.types[t], list = bathsOf(t), pair = v && (VILLAS.p||{})[cur.a.replace('/','')];
-  const head = photo(t, v && v[3]) + `<div class="vhead"><h2>${v ? 'Villa '+esc(cur.a) : 'Type '+esc(t)}</h2>${v && pair ? `<span class="small">Pair: ${esc(pair)}</span>` : ''}</div>` + (v ? factsHtml(v) : '');
+  const head = drawingButton(t)+ photo(t, v && v[3]) + `<div class="vhead"><h2>${v ? 'Villa '+esc(cur.a) : 'Type '+esc(t)}</h2>${v && pair ? `<span class="small">Pair: ${esc(pair)}</span>` : ''}</div>` + (v ? factsHtml(v) : '');
   if(!proj || (!info && !list.length)) return head + '<div class="empty">No details for this type yet.</div>';
   const ac = info && info.ac, pan = info && info.pantry, box = (n, x) => `<div><dt>${n}</dt><dd>${x===null ? '-' : x}</dd></div>`;
   const floors = FL3.map((f,i)=>{
@@ -955,6 +972,7 @@ function villaHtml(){
   const why = r => r.miss.length ? 'Waiting for ' + r.miss.slice(0,3).map(low).join(', ') + (r.miss.length>3 ? ` and ${r.miss.length-3} more` : '') : '';
   return ask + photo(v[2], v[3]) + `<div class="vhead"><h2>Villa ${esc(id)}</h2>${pair ? `<span class="small">Pair: ${esc(pair)}</span>` : ''}</div>
     ${factsHtml(v)}
+    ${drawingButton(v[2])}
     <button class="btn wide" id="villaIR">+ Add villa to IR</button>
     <button class="btn ghost wide" data-go="details" data-a="${esc(id)}">Villa details</button>
     ${p===null||p===undefined ? '' : `<div class="pr vp"><p><span>Mechanical work done</span><b>${num(p)<10 ? +num(p).toFixed(1) : Math.round(num(p))}%</b></p><div class="pipe"><i style="width:${Math.min(100,num(p))}%"></i></div></div>`}
@@ -1139,11 +1157,12 @@ set:'M3 7H10M14 7H21M3 17H14M18 17H21M10 5H14V9H10ZM14 15H18V19H14Z'
 };
 const glyph=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
 function jump(k){
+  if(k==='drawings')return drawingLibrary();
   if(k==='map'){go('proj');openView('map')}
   else if(k==='types'){go('proj');openView('types')}
   else go(k)
 }
-function rail(k,label){return `<button class="rail" onclick="jump('${k}')"><i>${glyph(k==='types'?'proj':k)}</i>${label}${ICON.next}</button>`}
+function rail(k,label){return `<button class="rail" onclick="jump('${k}')"><i>${glyph(k==='types'||k==='drawings'?'proj':k)}</i>${label}${ICON.next}</button>`}
 function homeStats(){
   const vs=Object.values(vil?.villas||{});
   $('metrics').innerHTML=[['open',vs.length?vs.filter(v=>v[0].includes('O')).length:'–','Villas with open work'],['c',notices.filter(n=>!n.response).length,'Code C'],['his',queue().length,'Waiting to sync'],['map',Object.keys(siteMap?.villas||{}).length||'–','Mapped villas']].map(([k,n,l])=>`<button class="tile" onclick="jump('${k}')"><i>${glyph(k)}</i><b>${n}</b><span>${l}</span></button>`).join('');
@@ -1154,7 +1173,7 @@ function dashboard(){
   $('homeDate').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('snapshot').innerHTML=!S.get('pin','') && url()!=='demo' ? '<button class="btn ghost" onclick="go(&quot;set&quot;)">Set up your PIN</button>' : (vilErr||projErr ? 'Could not refresh project data. Check connection and PIN. ' : '')+(vil?.at?'Villa report · '+new Date(vil.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'');
   homeStats();
-  $('actions').innerHTML=rail('new','Create IR')+rail('his','IR history')+rail('prog','Progress')+rail('types','Villa types');
+  $('actions').innerHTML=rail('new','Create IR')+rail('his','IR history')+rail('prog','Progress')+rail('types','Villa types')+rail('drawings','Approved drawings');
   $('recent').innerHTML=(S.get('hist',[])||[]).slice(0,3).map(r=>rail('his','Villa '+esc(r.villa)+' · '+esc(r.type))).join('')||'<p class="small">Open History to view your latest requests.</p>';
 }
 function inspectVilla(id){
@@ -1164,13 +1183,107 @@ function inspectVilla(id){
   document.querySelectorAll('.mv').forEach(x=>x.classList.toggle('hit',x.dataset.id===id));
   const g=villaGroups(v);
   el.innerHTML='<button class="closePanel" aria-label="Close">×</button>'+photo(v[2],v[3])+'<h2>Villa '+esc(id)+'</h2><p class="small">'+g.open.length+' open · '+g.sent.length+' sent · '+g.done.length+' finished</p>'+factsHtml(v)+'<button class="btn">View work</button><button class="btn ghost">Villa details</button>';
+  const mapDraw=document.createElement('button');mapDraw.className='mapDraw';mapDraw.textContent='View drawings';mapDraw.onclick=()=>drawingLibrary(v[2]);el.append(mapDraw);
   const [close,work,details]=el.querySelectorAll('button');
   close.onclick=()=>{el.innerHTML='';mapHit='';document.querySelectorAll('.mv.hit').forEach(x=>x.classList.remove('hit'))};
   work.onclick=()=>openView('villa',id);details.onclick=()=>openView('details',id);
 }
+const DRAWINGS_SERVICE='https://script.google.com/macros/s/AKfycbzD7ZDMpRkdHWF7V0Pz2uXx6S_xfRjUgPpJf7IACcc4TqfnKQEGf9TiKvMVhfqzBU3VKg/exec';
+const TRADES={DR:'Drainage',WS:'Water supply',HVAC:'HVAC',BW:'Builder work'};
+const DLEVELS={GROUND:'Ground floor',FIRST:'First floor',ROOF:'Roof', 'UPPER ROOF':'Upper roof'};
+let drawingTicket=0, drawingBlob='', drawingCatalog=null;
+async function drawingCall(action,hash){
+  const pin=S.get('pin','');
+  if(!pin)throw Error('Enter your app PIN in Settings.');
+  if(!navigator.onLine)throw Error('Connect to the internet or open a downloaded PDF on your device.');
+  const r=await fetch(DRAWINGS_SERVICE,{method:'POST',body:JSON.stringify({action,pin,hash}),headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',credentials:'omit'});
+  const j=await r.json();
+  if(!j.ok)throw Error(j.error==='Access denied'?'Check your app PIN in Settings.':j.error||'Drawing service unavailable.');
+  if(pin!==S.get('pin',''))throw Error('Settings changed. Open the library again.');
+  return j
+}
+function drawingLabel(f){
+  return (TRADES[f.discipline]||f.discipline)+' · '+(DLEVELS[f.floor]||f.floor)
+}
+function drawingButton(type){
+  if(!TYPES.includes(type))return '';
+  return `<button class="btn ghost wide" onclick="drawingLibrary('${type}')">View drawings</button>`;
+}
+function releaseDrawing(){
+  if(drawingBlob)URL.revokeObjectURL(drawingBlob);
+  drawingBlob='';
+}
+function closeDrawings(){
+  drawingTicket++;drawingCatalog=null;releaseDrawing();$('dBody').innerHTML='';$('drawingDialog').close()
+}
+async function drawingLibrary(type='',preview=false){
+  const ticket=++drawingTicket, dialog=$('drawingDialog'), box=$('dBody');
+  releaseDrawing();
+  if(!dialog.open)dialog.showModal();
+  $('dTitle').textContent=preview?'Preview attachments':'Approved drawings';
+  box.innerHTML='<div class="empty">Loading drawing library…</div>';
+  try{
+    const {catalog}=await drawingCall('library');
+    if(ticket!==drawingTicket)return;
+    drawingCatalog=catalog;
+    const files=catalog.files;
+    const cards=arr=>arr.map(f=>`<button class="dFile" data-file="${files.indexOf(f)}"><span class="dIcon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg></span><b>${esc(drawingLabel(f))}</b><span class="dRev">${esc(f.type)}</span></button>`).join('');
+    const stamp='<p class="small">Library updated '+esc(new Date(catalog.at).toLocaleString('en-GB'))+'</p>';
+    if(preview){
+      const selected=items();
+      box.innerHTML=stamp+'<p class="hint">Based on the last sync. The office uses the files available when it creates the IR.</p>'+selected.map(x=>{
+        const t=catalog.villas[x.villa.split(' & ')[0].replace('/','').toUpperCase()];
+        const list=catalog.routes[x.type+'|'+x.floor]?.[t]||[];
+        return '<h3 class="dashTitle">Villa '+esc(x.villa)+' · '+esc(t||'Unknown type')+'</h3><b>'+esc(x.label)+'</b>'+(list.length?cards(list.map(i=>files[i])):'<p class="hint">No matching PDF in the attachment folder.</p>');
+      }).join('');
+    }else{
+      const draw=t=>{
+        box.innerHTML=stamp+'<div class="dFilters"><select aria-label="Villa type" id="dType"><option value="">All types</option>'+TYPES.map(k=>'<option '+(t===k?'selected':'')+'>'+k+'</option>').join('')+'</select><select aria-label="Discipline" id="dTrade"><option value="">All disciplines</option>'+Object.entries(TRADES).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></div><div id="dList"></div>';
+        function refresh(){
+          const t=$('dType').value, trade=$('dTrade').value;
+          const arr=files.filter(f=>(!t||f.type===t)&&(!trade||f.discipline===trade));
+          arr.sort((a,b)=>a.type.localeCompare(b.type)||a.discipline.localeCompare(b.discipline)||Object.keys(DLEVELS).indexOf(a.floor)-Object.keys(DLEVELS).indexOf(b.floor));
+          $('dList').innerHTML=(!t&&!trade?'<div class="tgrid">'+TYPES.map(k=>'<button class="tcard" data-dtype="'+k+'">'+photo(k)+'<b>'+k+'</b></button>').join('')+'</div>':cards(arr)||'<div class="empty">No matching drawing.</div>');
+        }
+        $('dTrade').onchange=$('dType').onchange=refresh;refresh();
+      };
+      draw(type);
+    }
+    box.onclick=ev=>{
+      const tile=ev.target.closest('[data-dtype]'),file=ev.target.closest('[data-file]');
+      if(tile){$('dType').value=tile.dataset.dtype;$('dType').onchange();box.scrollTop=0}
+      if(file)showDrawing(files[Number(file.dataset.file)]);
+    }
+  }catch(e){
+    if(ticket!==drawingTicket)return;
+    box.innerHTML='<p class="empty">'+esc(e.message||'Drawing service unavailable.')+'</p><button class="btn ghost" onclick="closeDrawings();go(\'set\')">Settings</button>';
+  }
+}
+async function showDrawing(f){
+  const ticket=++drawingTicket,box=$('dBody'),reader=$('dReader');
+  box.hidden=true;reader.hidden=false;
+  reader.innerHTML='<div class="empty">Opening original PDF…</div>';
+  try{
+    const resp=await drawingCall('pdf',f.hash);
+    if(ticket!==drawingTicket)return;
+    const binary=atob(resp.bytes),bytes=new Uint8Array(binary.length);
+    for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i);
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    if(ticket!==drawingTicket)return;
+    if(digest!==f.hash)throw Error('File verification failed. Refresh the library.');
+    drawingBlob=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    reader.innerHTML=`<div class="dTools"><button class="btn ghost" onclick="backDrawings()">Back</button><a class="btn" href="${drawingBlob}" target="_blank" rel="noopener">Full screen</a><a class="btn ghost" href="${drawingBlob}" download="${esc(f.type+' - '+drawingLabel(f)+'.pdf')}">Download</a></div><p class="small">${esc(drawingLabel(f))} — ${esc(f.type)}</p><iframe title="Drawing PDF" src="${drawingBlob}"></iframe>`;
+  }catch(e){if(ticket===drawingTicket)reader.innerHTML='<button class="btn ghost" onclick="backDrawings()">Back</button><p class="empty">'+esc(e.message)+'</p>'}
+}
+function backDrawings(){
+  drawingTicket++;releaseDrawing();$('dReader').innerHTML='';$('dReader').hidden=true;$('dBody').hidden=false
+}
+$('drawingDialog').onclose=()=>{if($('drawingDialog').open)return;backDrawings();drawingCatalog=null;$('dBody').innerHTML='';$('dBody').onclick=null};
+
+
 function buildUI(){
   document.querySelector('nav').innerHTML=['home','map','new','his','more','open','prog','proj'].map((k,i)=>`<button id="n-${k==='new'?'ir':k}" onclick="jump('${k}')"><span class="badge">${glyph(k)}${k==='more'?'<i id="nBadge" style="display:none">0</i>':''}</span>${['Home','Map','New IR','History','More','Open work','Progress','Project'][i]}</button>`).join('');
-  $('menu').innerHTML=Object.entries({open:'Open work',c:'Code C',prog:'Progress',proj:'Project',news:'News',set:'Settings'}).map(([k,l])=>rail(k,l)).join('');
+  $('menu').innerHTML=Object.entries({drawings:'Approved drawings',open:'Open work',c:'Code C',prog:'Progress',proj:'Project',news:'News',set:'Settings'}).map(([k,l])=>rail(k,l)).join('');
   go('home')
 }
 
