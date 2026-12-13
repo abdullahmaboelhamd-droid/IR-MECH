@@ -674,6 +674,7 @@ function openDate(){ const d = new Date(openWork.at); return isNaN(d) ? openWork
 function renderOpen(){
   const box = $('openBox');
   const bar = openErr ? staleBar(openErr) : '';
+  if(openSel && !openWork?.items?.some(i=>i.work===openSel.work))openSel=null;
   if(!openWork || !openWork.items || !openWork.items.length){ box.innerHTML = bar || '<div class="empty">No open work list from the office yet.</div>'; return; }
   const works = []; openWork.items.forEach(i=>{ let w = works.find(x=>x.work===i.work); if(!w) works.push(w={work:i.work, group:i.group, parts:[]}); w.parts.push(i); });
   if(openSel){ const w = works.find(x=>x.work===openSel.work); if(w){ box.innerHTML = bar + openVillas(w); wireOpen(box); return; } openSel = null; }
@@ -795,7 +796,8 @@ async function loadProj(){
     if(proj && proj.map){ siteMap = proj.map; S.set('map', siteMap); if(cur.v==='map' && onSub()) renderSub(); } else if(proj && !proj.mapV){ siteMap = null; S.set('map', null); }
     if(proj) delete proj.map; S.set('proj', proj); }
   catch(e){ projErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message; if(pinError(e)){ proj = siteMap = null; S.set('proj', null); S.set('map', null); } }
-  if(cur.p==='proj' && onSub() && (cur.v!=='map'||!siteMap)) renderSub();
+  updateRuleViews();
+  if(cur.p==='proj' && onSub() && cur.v!=='villa' && (cur.v!=='map'||!siteMap)) renderSub();
 }
 
 /* ---------------- site map: drawn lines, so it stays sharp at any zoom ----------------
@@ -875,10 +877,52 @@ async function loadNews(){
    state: A B finished, C D came back, P sent, O open work, N not open yet.   civil: 2 finished, 1 started, 0 nothing */
 let vil = S.get('vil', null), vilErr = '';
 const vilKey = t => { t = String(t).trim().toUpperCase().replace(/^0+(?=\d)/,''); return vil && !vil.villas[t] && vil.villas[t.replace(/^(\d+)([AB])$/,'$1/$2')] ? t.replace(/^(\d+)([AB])$/,'$1/$2') : t; };
+// Keep all registered IRs untouched. Only unsubmitted work (O/N) is eligible.
+function applyOpenRules(){
+  const spec=proj?.types?.__OW_RULES_V1?.note;
+  if(!vil || !spec) return;
+  const groups=spec.split(';');
+  if(groups.length!==vil.works.length || groups.some(g=>g!=='-'&&(!/^\d+(,\d+)*$/.test(g)||g.split(',').some(n=>+n<1||+n>vil.civil.length))))return;
+  const needs=groups.map(g=>g==='-'?[]:g.split(',').map(n=>[Number(n)-1,0]));
+  vil.works.forEach((w,i)=>w[3]=needs[i]);
+  for(const row of Object.values(vil.villas)){
+    row[0]=Array.from(row[0],(s,i)=>{
+      if(s!=='N' && s!=='O')return s;
+      return needs[i]?.length && needs[i].every(([j])=>/[12]/.test(row[1].charAt(j)))?'O':'N';
+    }).join('');
+  }
+  S.set('vil',vil);
+}
+function updateRuleViews(){
+  applyOpenRules();
+  if($('p-home').classList.contains('on'))homeStats();
+  if(!onSub())return;
+  if(cur.v==='map' && $('map')){
+    document.querySelectorAll('#map .mv').forEach(node=>{
+      const id=node.dataset.id,state=mapState(id);
+      node.classList.toggle('open',state==='open');
+      node.classList.toggle('done',state==='done');
+      node.classList.toggle('dim',mapShow==='open'?state!=='open':mapShow==='sea'&&!vil?.villas[id]?.[4]);
+    });
+    if(mapHit && $('villaPanel')?.childElementCount && vil?.villas[mapHit])inspectVilla(mapHit);
+  }else if(cur.v==='villa'&&!$('vilIn')?.matches(':focus') && (!$('vilIn')||$('vilIn').value===cur.a))renderSub();
+}
+async function pollOpenRules(){
+  if(document.hidden||!navigator.onLine||!S.get('pin','')||url()==='demo')return;
+  if($('p-open').classList.contains('on'))return loadOpen(false);
+  if(!$('p-home').classList.contains('on') && !(onSub()&&['map','villa'].includes(cur.v)))return;
+  await Promise.all([loadVil(),loadProj()]);
+  if($('p-home').classList.contains('on'))dashboard();
+}
+setInterval(pollOpenRules,120000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollOpenRules()});
+
+
 function villaGroups(v){
   const g = {open:[], sent:[], done:[], later:[]};
   vil.works.forEach((w,i)=>{
     const s = v[0][i], name = w[1] + (w[2] ? ', ' + w[2].toLowerCase() : '');
+    if(s==='N' && !w[3].length)return;
     const miss = w[3].filter(n=>v[1][n[0]]!=='2' && (n[1] || v[1][n[0]]==='0')).map(n=>vil.civil[n[0]]);
     g[s==='O' ? 'open' : s==='N' ? 'later' : 'AB'.includes(s) ? 'done' : 'sent'].push({g:w[0], name, s, miss});
   });
@@ -918,7 +962,8 @@ async function loadVil(){
   try{ const j = await api({action:'villas', pin:S.get('pin','')}); vil = j.data || null; vilErr = ''; S.set('vil', vil); }
   catch(e){ vilErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message; if(pinError(e)){ vil = null; S.set('vil', null); } }
   // an answer that arrives while a number is being typed never wipes it
-  if((cur.v==='villa'||cur.v==='hub'||cur.v==='details') && onSub() && document.activeElement !== $('vilIn')) renderSub();
+  updateRuleViews();
+  if((cur.v==='hub'||cur.v==='details') && onSub() && document.activeElement !== $('vilIn')) renderSub();
 }
 /* ---------------- progress (made by the office PC twice a day) ----------------
    prog = { at, month, value:{budget, done, month, months:[{month,value}], items:[{name,done,budget}]},
@@ -1125,7 +1170,7 @@ function refreshHome(){
 }
 window.addEventListener('online',()=>{if($('p-home').classList.contains('on'))refreshHome()});
 
-buildUI(); fillSettings(); applyCfg(); renderVillas(); setQueue(queue()); net(); loadConfig(false);
+applyOpenRules(); buildUI(); fillSettings(); applyCfg(); renderVillas(); setQueue(queue()); net(); loadConfig(false);
 renderNotices(); loadNotices(false); nativeSync(); pushKeep(); newsBadge(); loadNews(); setInterval(()=>{ if(navigator.onLine && !document.hidden) loadNews(); }, 300000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadNews(); });
 if(['#c','#news'].includes(location.hash)){ const h = location.hash.slice(1); history.replaceState(null,'',location.pathname); go(h); }
