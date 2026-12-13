@@ -638,6 +638,7 @@ function workText(type, floor){
 /* ---------------- C items (sent from the office) ---------------- */
 let notices = S.get('notices', []);
 function renderNotices(){
+  if($('villaComments') && cur.v==='villa')$('villaComments').innerHTML=villaComments(cur.a);
   const open = notices.filter(n=>!n.response);
   homeStats(); const b = $('cBadge'); [b,$('nBadge')].forEach(x=>{ x.style.display = open.length ? 'inline' : 'none'; x.textContent = open.length; });
   if(!notices.length){ $('notices').innerHTML = '<div class="empty">No IRs with code C for you.</div>'; return; }
@@ -648,7 +649,7 @@ function renderNotices(){
     return `<div class="card hist">
       <div class="top"><b>Villa ${esc(n.villa)}</b>${state ? `<span class="st ${state[0]}">${esc(state[1])}</span>` : `<span class="st err">Code ${esc(n.code||'C')}</span>`}</div>
       <div class="ty">${workText(n.type, n.floor)}</div>
-      <div class="meta">${esc(n.irno)}${n.comment?'<br>'+esc(n.comment):''}${n.response?`<br>${esc(n.response)} by ${esc(n.by||'')}`:''}</div>
+      <div class="meta">${esc(n.irno)}${n.comment?'<br>'+esc(n.comment):'<br>Awaiting returned PDF or comment review'}${n.response?`<br>${esc(n.response)} by ${esc(n.by||'')}`:''}</div>
       ${n.response && n.response!=='Not ready' ? '' : `<div class="row" style="margin-top:12px">
         <button class="btn" style="flex:1" onclick="answer('${esc(n.irno)}','Resubmit')">Resubmit</button>
         <button class="btn ghost" style="flex:1" onclick="answer('${esc(n.irno)}','Not ready')">${n.response?'Still not ready':'Not ready'}</button></div>`}
@@ -928,6 +929,19 @@ function villaGroups(v){
   });
   return g;
 }
+function villaComments(id){
+  const key=s=>String(s).toUpperCase().replace(/\//g,'').replace(/^0+(?=\d)/,'');
+  const rows=notices.filter(n=>String(n.code||'C').toUpperCase()==='C' &&
+    String(n.villa).split(/[,&،;\s]+/).some(v=>key(v)===key(id)));
+  if(!rows.length)return '';
+  return '<h3 class="dashTitle">Code C · Consultant comments ('+rows.length+')</h3>'+
+    rows.map(n=>`<article class="card" style="overflow-wrap:anywhere">
+    <div class="small">${esc(n.irno)}</div><b>${workText(n.type,n.floor)}</b>
+    <p dir="auto" style="margin-top:9px;padding:10px 14px;border-inline-start:3px solid #d99853;background:var(--soft)">${esc(n.comment||'Awaiting returned PDF or comment review')}</p>
+    ${n.response||n.pc?'<div class="small">'+esc(n.pc||n.response)+'</div>':''}
+    </article>`).join('');
+}
+
 function villaHtml(){
   const ask = cur.p==='proj' ? '' : `<div class="row vask"><input type="text" id="vilIn" inputmode="numeric" placeholder="Villa number" aria-label="Villa number" value="${esc(cur.a)}"><button class="btn" id="vilGo">Show</button></div>`;
   if(!vil) return ask + '<div class="empty">The office has not sent the villas yet.</div>';
@@ -945,6 +959,7 @@ function villaHtml(){
     <button class="btn ghost wide" data-go="details" data-a="${esc(id)}">Villa details</button>
     ${p===null||p===undefined ? '' : `<div class="pr vp"><p><span>Mechanical work done</span><b>${num(p)<10 ? +num(p).toFixed(1) : Math.round(num(p))}%</b></p><div class="pipe"><i style="width:${Math.min(100,num(p))}%"></i></div></div>`}
     ${g.open.length ? '' : '<p class="hint" style="margin-top:14px">No open work in this villa now.</p>'}
+    <div id="villaComments">${villaComments(id)}</div>
     ${list('Open now','o',g.open)}${list('IR sent, not approved yet','s',g.sent,r=>r.s==='P'?'No reply yet':'')}${list('Finished','d',g.done)}${list('Not open yet','n',g.later,why)}${updated(vil.at)}`;
 }
 function wireVilla(box){
