@@ -425,6 +425,7 @@ function go(p){
   if(p==='prog'||p==='proj'){ cur = {p, v:'hub', a:''}; renderSub(); loadProg(false); loadVil(); loadProj(); }
   if(p==='news'){ renderNews(); loadNews(); }
   if(p==='set'||p==='c') renderPush();
+  if(p==='c')loadVil();
   if(p==='his'){ renderQueue(); loadHistory(); }
   if(p==='c') loadNotices(false);
 }
@@ -661,12 +662,20 @@ function workText(type, floor){
 
 /* ---------------- C items (sent from the office) ---------------- */
 let notices = S.get('notices', []);
+function activeC(){
+  if(!Array.isArray(vil?.currentC))return url()==='demo'?notices:[];
+  const ids=new Set(vil.currentC);
+  return notices.filter(n=>ids.has(String(n.irno||'').trim().toUpperCase()));
+}
 function renderNotices(){
   if($('villaComments') && cur.v==='villa')$('villaComments').innerHTML=villaComments(cur.a);
-  const open = notices.filter(n=>!n.response);
+  const open = activeC().filter(n=>!n.response);
   homeStats(); const b = $('cBadge'); [b,$('nBadge')].forEach(x=>{ x.style.display = open.length ? 'inline' : 'none'; x.textContent = open.length; });
-  if(!notices.length){ $('notices').innerHTML = '<div class="empty">No IRs with code C for you.</div>'; return; }
-  $('notices').innerHTML = notices.map(n=>{
+  if(!Array.isArray(vil?.currentC)&&url()!=='demo'){
+    $('notices').innerHTML='<p class="empty">Checking current revisions. Refresh when connected.</p>';return;
+  }
+  if(!activeC().length){ $('notices').innerHTML = '<div class="empty">No IRs with code C for you.</div>'; return; }
+  $('notices').innerHTML = (vil?.dcAt?updated(vil.dcAt):'') + activeC().map(n=>{
     let state = '';
     if (n.response === 'Resubmit') state = n.pc ? (/^created/i.test(n.pc) ? ['ok', n.pc] : ['err', n.pc]) : ['wait','Resubmit – waiting for PC'];
     else if (n.response) state = ['warn', 'Not ready'];
@@ -934,6 +943,7 @@ function updateRuleViews(){
 }
 async function pollOpenRules(){
   if(document.hidden||!navigator.onLine||!S.get('pin','')||url()==='demo')return;
+  if($('p-c').classList.contains('on'))return loadVil();
   if($('p-open').classList.contains('on'))return loadOpen(false);
   if(!$('p-home').classList.contains('on') && !(onSub()&&['map','villa'].includes(cur.v)))return;
   await Promise.all([loadVil(),loadProj()]);
@@ -943,10 +953,20 @@ setInterval(pollOpenRules,120000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollOpenRules()});
 
 
-function villaGroups(v){
+function villaGroups(v,id){
+  const records=vil.irDetails?.[id]||[];
   const g = {open:[], sent:[], done:[], later:[]};
   vil.works.forEach((w,i)=>{
     const s = v[0][i], name = w[1] + (w[2] ? ', ' + w[2].toLowerCase() : '');
+    const refs=records.filter(r=>r[0]===i);
+    if(refs.length){
+      for(const [,label,status,no,others] of refs){
+        const group=label.startsWith('Water Supply')?'Water Supply':label.startsWith('Drainage')?'Drainage':w[0];
+        const text=label ? label+(w[2]?', '+w[2].toLowerCase():'') : name;
+        g['AB'.includes(status)?'done':'sent'].push({g:group,name:text,s:status,no,others,miss:[]});
+      }
+      return;
+    }
     if(s==='N' && !w[3].length)return;
     const miss = w[3].filter(n=>v[1][n[0]]!=='2' && (n[1] || v[1][n[0]]==='0')).map(n=>vil.civil[n[0]]);
     g[s==='O' ? 'open' : s==='N' ? 'later' : 'AB'.includes(s) ? 'done' : 'sent'].push({g:w[0], name, s, miss});
@@ -955,7 +975,7 @@ function villaGroups(v){
 }
 function villaComments(id){
   const key=s=>String(s).toUpperCase().replace(/\//g,'').replace(/^0+(?=\d)/,'');
-  const rows=notices.filter(n=>String(n.code||'C').toUpperCase()==='C' &&
+  const rows=activeC().filter(n=>String(n.code||'C').toUpperCase()==='C' &&
     String(n.villa).split(/[,&،;\s]+/).some(v=>key(v)===key(id)));
   if(!rows.length)return '';
   return '<h3 class="dashTitle">Code C · Consultant comments ('+rows.length+')</h3>'+
@@ -973,8 +993,8 @@ function villaHtml(){
   if(!id) return ask + '<div class="empty">Write a villa number to see its finished and open work.</div>';
   const v = vil.villas[id];
   if(!v) return ask + `<div class="empty">No information for villa ${esc(id)} in the office report.</div>`;
-  const g = villaGroups(v), pair = (VILLAS.p||{})[id.replace('/','')], p = prog && prog.value && prog.value.villas ? prog.value.villas[id] : null;
-  const list = (title, cls, rows, right) => rows.length ? `<h3 class="vg ${cls}">${title}<i>${rows.length}</i></h3><ul class="vl">` + rows.map(r=>`<li data-g="${esc(r.g)}"><span>${esc(r.name)}${right && right(r) ? `<small>${esc(right(r))}</small>` : ''}</span>${r.s==='C'||r.s==='D' ? `<em>Code ${r.s}</em>` : ''}</li>`).join('') + '</ul>' : '';
+  const g = villaGroups(v,id), pair = (VILLAS.p||{})[id.replace('/','')], p = prog && prog.value && prog.value.villas ? prog.value.villas[id] : null;
+  const list = (title, cls, rows, right) => rows.length ? `<h3 class="vg ${cls}">${title}<i>${rows.length}</i></h3><ul class="vl">` + rows.map(r=>`<li data-g="${esc(r.g)}"><span>${esc(r.name)}${r.no?'<small>IR '+esc(r.no)+'</small>':''}${r.others?.length?'<small>Other IRs: '+r.others.map(([n,c])=>esc(n)+' ('+esc(c)+')').join(', ')+'</small>':''}${right && right(r) ? `<small>${esc(right(r))}</small>` : ''}</span>${'ABCD'.includes(r.s) ? `<em style="color:${'AB'.includes(r.s)?'var(--brand)':'inherit'};white-space:nowrap">Code ${esc(r.s)}</em>` : ''}</li>`).join('') + '</ul>' : '';
   const low = m => /^(S\.O\.G|IR)/.test(m) ? m : m.charAt(0).toLowerCase() + m.slice(1);
   const why = r => r.miss.length ? 'Waiting for ' + r.miss.slice(0,3).map(low).join(', ') + (r.miss.length>3 ? ` and ${r.miss.length-3} more` : '') : '';
   return ask + photo(v[2], v[3]) + `<div class="vhead"><h2>Villa ${esc(id)}</h2>${pair ? `<span class="small">Pair: ${esc(pair)}</span>` : ''}</div>
@@ -1002,7 +1022,7 @@ async function loadVil(){
   try{ const j = await api({action:'villas', pin:S.get('pin','')}); vil = j.data || null; vilErr = ''; S.set('vil', vil); }
   catch(e){ vilErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message; if(pinError(e)){ vil = null; S.set('vil', null); } }
   // an answer that arrives while a number is being typed never wipes it
-  updateRuleViews();
+  updateRuleViews();renderNotices();
   if((cur.v==='hub'||cur.v==='details') && onSub() && document.activeElement !== $('vilIn')) renderSub();
 }
 /* ---------------- progress (made by the office PC twice a day) ----------------
@@ -1111,6 +1131,13 @@ function askSheet(title, text, yes){
   });
 }
 async function answer(irno, response){
+  if(url()!=='demo'){
+    await loadVil();
+    if(vilErr || !activeC().some(n=>n.irno===irno)){
+      toast(vilErr?'Could not verify the current revision. Try again.':'This revision is no longer current.');
+      return;
+    }
+  }
   if(response==='Resubmit' && !(await askSheet('Resubmit this IR?', esc(irno) + '<br>The office PC will create the next Rev.', 'Resubmit'))) return;
   try{
     await api({}, {action:'respond', pin:S.get('pin',''), by:(S.get('name','')||'').trim(), irno, response});
@@ -1172,7 +1199,7 @@ function jump(k){
 function rail(k,label){return `<button class="rail" onclick="jump('${k}')"><i>${glyph(k==='types'||k==='drawings'?'proj':k)}</i>${label}${ICON.next}</button>`}
 function homeStats(){
   const vs=Object.values(vil?.villas||{});
-  $('metrics').innerHTML=[['open',vs.length?vs.filter(v=>v[0].includes('O')).length:'–','Villas with open work'],['c',notices.filter(n=>!n.response).length,'Code C'],['his',queue().length,'Waiting to sync'],['map',Object.keys(siteMap?.villas||{}).length||'–','Mapped villas']].map(([k,n,l])=>`<button class="tile" onclick="jump('${k}')"><i>${glyph(k)}</i><b>${n}</b><span>${l}</span></button>`).join('');
+  $('metrics').innerHTML=[['open',vs.length?vs.filter(v=>v[0].includes('O')).length:'–','Villas with open work'],['c',activeC().filter(n=>!n.response).length,'Code C awaiting reply'],['his',queue().length,'Waiting to sync'],['map',Object.keys(siteMap?.villas||{}).length||'–','Mapped villas']].map(([k,n,l])=>`<button class="tile" onclick="jump('${k}')"><i>${glyph(k)}</i><b>${n}</b><span>${l}</span></button>`).join('');
 }
 function dashboard(){
   const now=new Date(), name=S.get('name','').trim().split(' ')[0];
@@ -1188,7 +1215,7 @@ function inspectVilla(id){
   if(!v){openView('villa',id);return}
   mapHit=id;
   document.querySelectorAll('.mv').forEach(x=>x.classList.toggle('hit',x.dataset.id===id));
-  const g=villaGroups(v);
+  const g=villaGroups(v,id);
   el.innerHTML='<button class="closePanel" aria-label="Close">×</button>'+photo(v[2],v[3])+'<h2>Villa '+esc(id)+'</h2><p class="small">'+g.open.length+' open · '+g.sent.length+' sent · '+g.done.length+' finished</p>'+factsHtml(v)+'<button class="btn">View work</button><button class="btn ghost">Villa details</button>';
   const mapDraw=document.createElement('button');mapDraw.className='mapDraw';mapDraw.textContent='View drawings';mapDraw.onclick=()=>drawingLibrary(v[2]);el.append(mapDraw);
   const [close,work,details]=el.querySelectorAll('button');
