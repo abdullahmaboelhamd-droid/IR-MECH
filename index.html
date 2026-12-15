@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b3540">
 <title>SouthMech</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
   html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Alexandria,"Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip}
+  html,body,dialog{touch-action:pan-x pan-y} .mapw,.mapw *{touch-action:none}      /* two fingers zoom the map or the drawing, never the app itself */
   button{font:inherit;color:inherit} h1,h2,p{margin:0}
   :focus-visible{outline:3px solid var(--water);outline-offset:2px}
   .top-bar{background:var(--head);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 0;position:sticky;top:0;z-index:6}
@@ -417,7 +418,8 @@ const DEFAULT_CFG = {
   ].map((r,i)=>({id:i+1,text:r[0],label:r[1],group:r[2],floors:r[3]?r[3].split(',').map(x=>x.trim()):[]}))
 };
 
-const APP_VERSION = '2.3';
+const APP_VERSION = '2.4';
+['gesturestart','gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), {passive:false}));      // iPhone: the page itself does not zoom
 const DEFAULT_ABOUT = 'Send your finished works from site. The IR requests are prepared at the Mechanical Technical Office with the official Document Control format and drawings, and you can follow every request in History.';
 let cfg = S.get('cfg', DEFAULT_CFG);
 const st = { villas: [], sel: {}, who: '', weight: '' };   // sel: typeId -> [floors]
@@ -890,7 +892,8 @@ function wireMap(box){
   const later = () => { if(!busy) busy = requestAnimationFrame(move); };
   const zoom = (f, cx, cy) => { const s = Math.min(max, Math.max(min, mapCam.s*f)); mapCam = {s, x:mapCam.x+cx*(mapCam.s-s), y:mapCam.y+cy*(mapCam.s-s)}; later(); };
   if(!mapCam) mapCam = fit(); draw(); if(window.ResizeObserver){const observer=new ResizeObserver(()=>{if(!pane.isConnected){observer.disconnect();return}draw()}); observer.observe(pane);}
-  pane.onpointerdown = e => { if(!pts.size) moved = 0; pts.set(e.pointerId, [e.clientX, e.clientY]); pane.setPointerCapture(e.pointerId); if(document.activeElement===$('mapIn')) $('mapIn').blur(); };
+  pane.onpointerdown = e => { if(e.isPrimary) pts.clear();      /* a finger whose lifting was missed would turn one finger into a zoom */
+    if(!pts.size) moved = 0; pts.set(e.pointerId, [e.clientX, e.clientY]); pane.setPointerCapture(e.pointerId); if(document.activeElement===$('mapIn')) $('mapIn').blur(); };
   pane.onpointermove = e => { const o = pts.get(e.pointerId); if(!o) return; const n = [e.clientX, e.clientY];
     if(pts.size===1){ moved += Math.hypot(n[0]-o[0], n[1]-o[1]); mapCam = {...mapCam, x:mapCam.x-(n[0]-o[0])*mapCam.s, y:mapCam.y-(n[1]-o[1])*mapCam.s}; later(); }
     else if(pts.size===2){ moved = 99; const p = [...pts].find(x=>x[0]!==e.pointerId)[1], b = r(), d = q=>Math.hypot(q[0]-p[0], q[1]-p[1])||1;
@@ -898,7 +901,7 @@ function wireMap(box){
     pts.set(e.pointerId, n); };
   pane.onpointerup = e => { const tap = pts.size===1 && moved<9; pts.delete(e.pointerId);
     if(tap){ const g = document.elementFromPoint(e.clientX, e.clientY), v = g && g.closest('.mv'); if(v){ $('mapIn').value=v.dataset.id; find(); } } };
-  pane.onpointercancel = e => pts.delete(e.pointerId);
+  pane.onpointercancel = pane.onlostpointercapture = e => pts.delete(e.pointerId);
   pane.onwheel = e => { e.preventDefault(); const b = r(); zoom(e.deltaY>0?1.2:1/1.2, e.clientX-b.left, e.clientY-b.top); };
   box.querySelectorAll('[data-z]').forEach(b=>b.onclick = ()=>{ const f = num(b.dataset.z), c = r(); if(!f){$('villaPanel').innerHTML='';mapHit='';box.querySelectorAll('.mv.hit').forEach(x=>x.classList.remove('hit'))} if(f) zoom(f, c.width/2, c.height/2); else { mapCam = fit(); later(); } });
   box.querySelectorAll('[data-show]').forEach(b=>b.onclick = ()=>{ mapShow = b.dataset.show; renderSub(); });
@@ -1398,7 +1401,7 @@ async function mountDrawing(reader,bytes,ticket){
  $('pdfPrev').onclick=()=>turn(num-1);$('pdfNext').onclick=()=>turn(num+1);
  $('pdfPlus').onclick=()=>move(1.6);$('pdfMinus').onclick=()=>move(1/1.6);$('pdfFit').onclick=()=>move(1/z);
  box.onwheel=e=>{e.preventDefault();const r=box.getBoundingClientRect();move(e.deltaY<0?1.25:.8,e.clientX-r.left,e.clientY-r.top)};
- box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)};
+ box.onpointerdown=e=>{if(e.isPrimary)fingers.clear();box.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)};
  box.onlostpointercapture=box.onpointerup=box.onpointercancel=e=>fingers.delete(e.pointerId);
  function center(){
    const [a,b=a]=fingers.values(),r=box.getBoundingClientRect();
