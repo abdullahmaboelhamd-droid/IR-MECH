@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap">
 <style>
+  #login{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:max(48px,env(safe-area-inset-top)) 20px 32px} #login[hidden]{display:none}
+  #login form{max-width:400px;margin:0 auto} #login h2{font-size:26px;margin:0 0 8px} #login .btn{min-height:50px}
+  #login .showp{display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px} #login .showp input{width:20px;height:20px}
+  #lErr{color:#b42318;font-weight:600;min-height:24px;margin:4px 0 12px} @media(prefers-color-scheme:dark){#lErr{color:#ff9d92}}
   :root{
     --bg:#ffffff; --card:#ffffff; --soft:#f2f5f4; --ink:#0f252c; --muted:#56696f; --line:#dbe3e3;
     --brand:#0b4250; --on:#ffffff; --brandSoft:#e3eef0; --head:#0b3540; --accent:#d9531e; --water:#1677c8; --air:#16867f; --wall:#7b6a58;
@@ -243,6 +247,18 @@ nav button,#n-open,#n-proj,#n-prog{display:flex;flex:none;flex-direction:row;jus
 <meta name="apple-mobile-web-app-title" content="SouthMech">
 </head>
 <body>
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="lTitle" hidden><form onsubmit="signIn();return false">
+  <h2 id="lTitle">Sign in to SouthMech</h2>
+  <p class="small">Use the user name and password the office gave you. You only do this once on this phone.</p>
+  <label class="f" for="lUser">User name</label>
+  <input type="text" id="lUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr">
+  <label class="f" for="lPass">Password</label>
+  <input type="password" id="lPass" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr">
+  <label class="showp"><input type="checkbox" onchange="$('lPass').type=this.checked?'text':'password'"> Show password</label>
+  <p id="lErr" role="alert"></p>
+  <button class="btn" id="lBtn" type="submit" style="width:100%">Sign in</button>
+  <button class="btn ghost" id="lBack" type="button" style="width:100%;margin-top:10px" onclick="$('login').hidden=true">Back</button>
+</form></div>
 <header class="top-bar"><div class="top-in">
   <div class="id"><svg class="logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0f5566"/><path d="M376 150H214a53 53 0 0 0 0 106h84a53 53 0 0 1 0 106H136" fill="none" stroke="#fff" stroke-width="66"/><path d="M366 98h34v104h-34zM112 310h34v104h-34z" fill="#f06a30"/></svg><h1>SouthMech<small>SOUTHMED · V1-C</small></h1><span class="net" id="net"></span><button class="gear news" id="n-news" onclick="go('news')" aria-label="News"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v4h3l9 5V5L7 10zM19.5 9.5a4 4 0 0 1 0 5M8 14.5V19h3v-3"/></svg><i id="newsN" style="display:none">0</i></button><button class="gear" id="n-set" onclick="go('set')" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div class="tabs on" id="irTabs"><button class="on" id="s-new" onclick="go('new')">Create</button><button id="s-his" onclick="go('his')">History<i id="qBadge" style="display:none">0</i></button><button id="s-c" onclick="go('c')">Code C<i id="cBadge" style="display:none">0</i></button></div>
@@ -327,7 +343,8 @@ nav button,#n-open,#n-proj,#n-prog{display:flex;flex:none;flex-direction:row;jus
   <!-- ======================= SETTINGS ======================= -->
   <section class="page" id="p-set">
     <div class="h"><h2>Settings</h2></div>
-    <div class="card">
+    <div class="card" id="signBox"></div>
+    <div class="card" id="oldSet">
       <label class="f">Your name</label>
       <input type="text" id="sName" placeholder="Shown with every request">
       <label class="f">Server link (Web app URL) <a href="#" class="small" style="color:var(--brand)" onclick="$('sUrl').value=DEFAULT_URL;return false">default</a></label>
@@ -400,7 +417,7 @@ const DEFAULT_CFG = {
   ].map((r,i)=>({id:i+1,text:r[0],label:r[1],group:r[2],floors:r[3]?r[3].split(',').map(x=>x.trim()):[]}))
 };
 
-const APP_VERSION = '2.2';
+const APP_VERSION = '2.3';
 const DEFAULT_ABOUT = 'Send your finished works from site. The IR requests are prepared at the Mechanical Technical Office with the official Document Control format and drawings, and you can follow every request in History.';
 let cfg = S.get('cfg', DEFAULT_CFG);
 const st = { villas: [], sel: {}, who: '', weight: '' };   // sel: typeId -> [floors]
@@ -441,7 +458,7 @@ function applyCfg(){
   $('aOwner').textContent = 'Owner: ' + ow; $('aTitle').textContent = ot;
   $('aDesigner').textContent = cfg.designer ? 'This Model designed by ' + cfg.designer : '';
   $('aText').textContent = cfg.about || DEFAULT_ABOUT;
-  $('aVer').textContent = 'Version ' + APP_VERSION;
+  $('aVer').textContent = 'Version ' + APP_VERSION; checkLogin();
   renderTypes(); renderPick('who', cfg.who, 'who'); renderPick('weight', cfg.weights, 'weight'); update();
 }
 function renderPick(box, list, key){
@@ -554,7 +571,8 @@ async function api(params, body){
                    : await fetch(u + (u.includes('?')?'&':'?') + q + '&_=' + Date.now(), {cache:'no-store'});
     j = await r.json();
   }catch(e){ throw new Error(navigator.onLine ? 'The office server is busy, trying again shortly' : 'No internet connection'); }
-  if(!j.ok) throw new Error(j.error === 'Wrong PIN' ? 'Check the PIN in Settings' : (j.error || 'Please try again'));
+  if(!j.ok && j.error === 'Wrong PIN' && S.get('user','')) signOut('Your sign-in changed. Sign in again');
+  if(!j.ok) throw new Error(j.error === 'Wrong PIN' ? (cfg.needLogin ? 'Sign in again' : 'Check the PIN in Settings') : (j.error || 'Please try again'));
   return j;
 }
 async function loadConfig(manual){
@@ -578,7 +596,7 @@ async function flush(){
     let q = queue();
     for (const job of [...q]) {
       if(!navigator.onLine) break;
-      try { await api({}, job); q = queue().filter(x=>x.batch!==job.batch); setQueue(q);
+      try { await api({}, {...job, pin:S.get('pin','')}); q = queue().filter(x=>x.batch!==job.batch); setQueue(q);
             toast(`${job.items.length} request${job.items.length>1?'s':''} delivered to the office`); }
       catch(e){ setTimeout(flush, 20000); break; }        // try again in 20 s
     }
@@ -640,7 +658,7 @@ function renderHistory(rows){
 /* shown above a list when it could not be refreshed from the sheet (so an old copy is never mistaken for the real one) */
 function staleBar(msg){ return `<div class="card hist flag"><b>Not updated</b>
   <div class="meta">${esc(msg)} — this list may be old. <a href="#" onclick="go('set');return false" style="color:var(--brand);font-weight:700">Settings</a></div></div>`; }
-const pinError = e => /pin/i.test(e.message);
+const pinError = e => /pin|sign in again/i.test(e.message);
 async function loadHistory(){
   const saved = S.get('hist', null);
   if (saved) renderHistory(saved);                       // instant: last saved copy, then refresh
@@ -942,7 +960,7 @@ function updateRuleViews(){
   }else if(cur.v==='villa'&&!$('vilIn')?.matches(':focus') && (!$('vilIn')||$('vilIn').value===cur.a))renderSub();
 }
 async function pollOpenRules(){
-  if(document.hidden||!navigator.onLine||!S.get('pin','')||url()==='demo')return;
+  if(document.hidden||!navigator.onLine||locked()||url()==='demo')return;
   if($('p-c').classList.contains('on'))return loadVil();
   if($('p-open').classList.contains('on'))return loadOpen(false);
   if(!$('p-home').classList.contains('on') && !(onSub()&&['map','villa'].includes(cur.v)))return;
@@ -1145,6 +1163,33 @@ async function answer(irno, response){
   }catch(e){ toast(e.message); }
 }
 
+/* ---------------- sign-in: typed once, then this phone keeps a pass (never the password) ---------------- */
+const locked = () => url()!=='demo' && (cfg.needLogin ? !S.get('user','') : (!!cfg.needPin && !S.get('pin','')));
+function askLogin(msg, canGoBack){ $('lErr').textContent = msg||''; $('lBack').style.display = canGoBack ? '' : 'none'; $('login').hidden = false; }
+function checkLogin(){
+  const u = S.get('user','');
+  if(cfg.needLogin && !u && url()!=='demo') askLogin(''); else if(!cfg.needLogin && $('lBack').style.display==='none') $('login').hidden = true;
+  $('signBox').innerHTML = u ? `<p style="margin:0 0 12px"><b>${esc(S.get('name',''))}</b><br><span class="small">Signed in as ${esc(u)}</span></p><button class="btn ghost" style="width:100%" onclick="signOut()">Sign out</button>`
+    : `<p class="small" style="margin:0 0 12px">Sign in with the user name from the office.</p><button class="btn" style="width:100%" onclick="askLogin('',true)">Sign in</button>`;
+  $('oldSet').style.display = u ? 'none' : '';
+}
+async function signIn(){
+  const b = $('lBtn'); if(b.disabled) return;
+  b.disabled = true; b.textContent = 'Signing in…'; $('lErr').textContent = '';
+  try{
+    const j = await api({}, {action:'login', user:$('lUser').value, pass:$('lPass').value});
+    if(S.get('name','') !== j.name) S.set('hist', null);
+    S.set('pin', j.pass); S.set('name', j.name); S.set('user', j.user);
+    $('lPass').value = ''; $('login').hidden = true; fillSettings(); checkLogin(); nativeSync(); pushKeep();
+    toast('Welcome ' + j.name); homeRefresh = 0; loadNotices(false); loadNews(); flush(); go('home');
+  }catch(e){ $('lErr').textContent = e.message; }
+  finally{ b.disabled = false; b.textContent = 'Sign in'; }
+}
+function signOut(msg){
+  ['pin','user'].forEach(k=>S.set(k,'')); ['hist','vil','proj','prog','open','map'].forEach(k=>S.set(k,null)); S.set('news',[]); S.set('notices',[]);
+  vil = proj = prog = openWork = siteMap = null; notices = []; news = [];
+  nativeSync(); fillSettings(); renderNotices(); checkLogin(); go('home'); if(cfg.needLogin) askLogin(msg||'');
+}
 /* ---------------- settings ---------------- */
 function fillSettings(){ $('sName').value=S.get('name',''); $('sUrl').value=url(); $('sPin').value=S.get('pin',''); }
 function saveSettings(){ if($('sName').value.trim()!==S.get('name','') || $('sPin').value.trim()!==S.get('pin','') || $('sUrl').value.trim()!==url()) S.set('hist',null); S.set('name',$('sName').value.trim()); const u=$('sUrl').value.trim(); S.set('url', u===DEFAULT_URL ? '' : u); $('sUrl').value=url(); S.set('pin',$('sPin').value.trim());
@@ -1205,7 +1250,7 @@ function dashboard(){
   const now=new Date(), name=S.get('name','').trim().split(' ')[0];
   $('hello').textContent='Good '+(now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening')+(name?', '+name:'');
   $('homeDate').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  $('snapshot').innerHTML=!S.get('pin','') && url()!=='demo' ? '<button class="btn ghost" onclick="go(&quot;set&quot;)">Set up your PIN</button>' : (vilErr||projErr ? 'Could not refresh project data. Check connection and PIN. ' : '')+(vil?.at?'Villa report · '+new Date(vil.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'');
+  $('snapshot').innerHTML=locked() ? '<button class="btn ghost" onclick="go(&quot;set&quot;)">Set up your sign-in</button>' : (vilErr||projErr ? 'Could not refresh project data. Check the connection. ' : '')+(vil?.at?'Villa report · '+new Date(vil.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'');
   homeStats();
   $('actions').innerHTML=rail('new','Create IR')+rail('his','IR history')+rail('prog','Progress')+rail('types','Villa types')+rail('drawings','Approved drawings');
   $('recent').innerHTML=(S.get('hist',[])||[]).slice(0,3).map(r=>rail('his','Villa '+esc(r.villa)+' · '+esc(r.type))).join('')||'<p class="small">Open History to view your latest requests.</p>';
@@ -1228,11 +1273,11 @@ const DLEVELS={GROUND:'Ground floor',FIRST:'First floor',ROOF:'Roof', 'UPPER ROO
 let drawingTicket=0, drawingBlob='', drawingCatalog=null;
 async function drawingCall(action,hash){
   const pin=S.get('pin','');
-  if(!pin)throw Error('Enter your app PIN in Settings.');
+  if(!pin)throw Error('Sign in first: More, then Settings.');
   if(!navigator.onLine)throw Error('Connect to the internet or open a downloaded PDF on your device.');
   const r=await fetch(DRAWINGS_SERVICE,{method:'POST',body:JSON.stringify({action,pin,hash}),headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',credentials:'omit'});
   const j=await r.json();
-  if(!j.ok)throw Error(j.error==='Access denied'?'Check your app PIN in Settings.':j.error||'Drawing service unavailable.');
+  if(!j.ok)throw Error(j.error==='Access denied'?'Sign in first: More, then Settings.':j.error||'Drawing service unavailable.');
   if(pin!==S.get('pin',''))throw Error('Settings changed. Open the library again.');
   return j
 }
@@ -1408,7 +1453,7 @@ function buildUI(){
 let homeRefresh=0;
 function refreshHome(){
   dashboard();
-  if(!navigator.onLine || (!S.get('pin','') && url()!=='demo') || Date.now()-homeRefresh<60000)return;
+  if(!navigator.onLine || locked() || Date.now()-homeRefresh<60000)return;
   homeRefresh=Date.now();
   Promise.all([loadVil(),loadProj(),...(S.get('name','').trim()?[loadHistory()]:[])]).then(()=>{
     if($('p-home').classList.contains('on'))dashboard()
