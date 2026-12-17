@@ -250,7 +250,7 @@ nav button,#n-open,#n-proj,#n-prog{display:flex;flex:none;flex-direction:row;jus
 <body>
 <div id="login" role="dialog" aria-modal="true" aria-labelledby="lTitle" hidden><form onsubmit="signIn();return false">
   <h2 id="lTitle">Sign in to SouthMech</h2>
-  <p class="small">Use the user name and password the office gave you. You only do this once on this phone.</p>
+  <p id="lHelp" class="small">Use your office account to sign in.</p><div id="regFields" hidden><label class="f" for="regName">Full name</label><input id="regName" maxlength="60" autocomplete="name"></div>
   <label class="f" for="lUser">User name</label>
   <input type="text" id="lUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr">
   <label class="f" for="lPass">Password</label>
@@ -258,7 +258,7 @@ nav button,#n-open,#n-proj,#n-prog{display:flex;flex:none;flex-direction:row;jus
   <label class="showp"><input type="checkbox" onchange="$('lPass').type=this.checked?'text':'password'"> Show password</label>
   <p id="lErr" role="alert"></p>
   <button class="btn" id="lBtn" type="submit" style="width:100%">Sign in</button>
-  <button class="btn ghost" id="lBack" type="button" style="width:100%;margin-top:10px" onclick="$('login').hidden=true">Back</button>
+  <button type="button" class="btn ghost wide" hidden id="signup" onclick="switchSignup(!signingUp)">Sign up</button><button class="btn ghost" id="lBack" type="button" style="width:100%;margin-top:10px" onclick="$('login').hidden=true">Back</button>
 </form></div>
 <header class="top-bar"><div class="top-in">
   <div class="id"><svg class="logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0f5566"/><path d="M376 150H214a53 53 0 0 0 0 106h84a53 53 0 0 1 0 106H136" fill="none" stroke="#fff" stroke-width="66"/><path d="M366 98h34v104h-34zM112 310h34v104h-34z" fill="#f06a30"/></svg><h1>SouthMech<small>SOUTHMED · V1-C</small></h1><span class="net" id="net"></span><button class="gear news" id="n-news" onclick="go('news')" aria-label="News"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v4h3l9 5V5L7 10zM19.5 9.5a4 4 0 0 1 0 5M8 14.5V19h3v-3"/></svg><i id="newsN" style="display:none">0</i></button><button class="gear" id="n-set" onclick="go('set')" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
@@ -321,7 +321,7 @@ nav button,#n-open,#n-proj,#n-prog{display:flex;flex:none;flex-direction:row;jus
 
   <!-- ======================= C ITEMS ======================= -->
   <section class="page" id="p-c">
-    <div id="pushAsk"></div><div class="h"><h2>IRs with code C</h2><button class="btn ghost" onclick="loadNotices(true)">Refresh</button></div>
+    <div id="pushAsk"></div><div class="h"><h2>IRs with code C</h2><button class="btn ghost" onclick="refreshCodes(true)">Refresh</button></div>
     <p class="hint" style="margin:0 2px 12px">Choose for each one: <b>Resubmit</b> (the office PC makes the next Rev) or <b>Not ready</b>.</p>
     <div id="notices"><div class="empty">Nothing yet.</div></div>
   </section>
@@ -418,7 +418,7 @@ const DEFAULT_CFG = {
   ].map((r,i)=>({id:i+1,text:r[0],label:r[1],group:r[2],floors:r[3]?r[3].split(',').map(x=>x.trim()):[]}))
 };
 
-const APP_VERSION = '2.4';
+const APP_VERSION = '2.5';
 ['gesturestart','gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), {passive:false}));      // iPhone: the page itself does not zoom
 const DEFAULT_ABOUT = 'Send your finished works from site. The IR requests are prepared at the Mechanical Technical Office with the official Document Control format and drawings, and you can follow every request in History.';
 let cfg = S.get('cfg', DEFAULT_CFG);
@@ -437,6 +437,7 @@ function showPage(p){
   $('irTabs').classList.toggle('on', IR_PAGES.includes(p));
 }
 function go(p){
+  if(p==='new'&&!canEdit())return toast('Read-only account');
   showPage(p);
   window.scrollTo(0,0);
   if(history.state) history.replaceState(null, '');
@@ -444,11 +445,11 @@ function go(p){
   if(p==='prog'||p==='proj'){ cur = {p, v:'hub', a:''}; renderSub(); loadProg(false); loadVil(); loadProj(); }
   if(p==='news'){ renderNews(); loadNews(); }
   if(p==='set'||p==='c') renderPush();
-  if(p==='c')loadVil();
+  if(p==='c'){ $('notices').innerHTML='<p class="empty">Checking current revisions…</p>';refreshCodes(); }
   if(p==='his'){ renderQueue(); loadHistory(); }
-  if(p==='c') loadNotices(false);
+  
 }
-window.openPage = p => go(p);      // used by the phone notification
+window.openPage = p => ['news','c'].includes(p) ? pushPage(p) : go(p);      // used by the phone notification
 
 /* ---------------- header / lists ---------------- */
 function applyCfg(){
@@ -563,7 +564,7 @@ function update(){
 const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbwK33wiCj6ieBWkMZo7tnGP_1ogYsT6r0TdBNrlauRr0x1qyGPv9aJ1GfnPzO5f79YeQQ/exec';
 const url = () => ((S.get('url','')||'').trim() || DEFAULT_URL);
 async function api(params, body){
-  const u = url(); if(!u) throw new Error('No server link - open Settings');
+  const epoch=authEpoch; const u = url(); if(!u) throw new Error('No server link - open Settings');
   if (u === 'demo') return demoApi(params, body);
   const q = new URLSearchParams(params).toString();
   let j;
@@ -573,6 +574,7 @@ async function api(params, body){
                    : await fetch(u + (u.includes('?')?'&':'?') + q + '&_=' + Date.now(), {cache:'no-store'});
     j = await r.json();
   }catch(e){ throw new Error(navigator.onLine ? 'The office server is busy, trying again shortly' : 'No internet connection'); }
+  if(epoch!==authEpoch)throw Error('Account changed');
   if(!j.ok && j.error === 'Wrong PIN' && S.get('user','')) signOut('Your sign-in changed. Sign in again');
   if(!j.ok) throw new Error(j.error === 'Wrong PIN' ? (cfg.needLogin ? 'Sign in again' : 'Check the PIN in Settings') : (j.error || 'Please try again'));
   return j;
@@ -582,22 +584,30 @@ async function loadConfig(manual){
   $('setupCard').style.display='none';
   try{
     const j = await api({action:'config'});
-    cfg = {...DEFAULT_CFG, ...j}; S.set('cfg', cfg); applyCfg();
+    cfg = {...DEFAULT_CFG, ...j}; sessionRole(); S.set('cfg', cfg); applyCfg();
     $('cfgInfo').textContent = `Lists loaded: ${cfg.types.length} IR types, ${cfg.who.length} names.`;
     if(manual) toast('Lists updated');
   }catch(e){ $('cfgInfo').textContent = 'Using saved lists (' + e.message + ')'; if(manual) toast(e.message); }
 }
 
 /* offline queue: a send that fails is kept and sent again later */
-function queue(){ return S.get('queue', []); }
-function setQueue(q){ S.set('queue', q); const b=$('qBadge'); b.style.display=q.length?'inline':'none'; b.textContent=q.length; if($('p-home').classList.contains('on'))homeStats(); }
+function queueKey(){return S.get('user','')?'queue:'+S.get('user',''):'queue'}
+function queue(){
+ const key=queueKey(),old=S.get('queue',[]);
+ if(key!=='queue' && old.length && S.get('pin','')){
+   const mine=old.filter(j=>j.pin===S.get('pin','')&&j.by===S.get('name',''));
+   if(mine.length){S.set(key,[...S.get(key,[]),...mine]);S.set('queue',old.filter(j=>!mine.includes(j)))}
+ }
+ return S.get(key,[]);
+}
+function setQueue(q){ S.set(queueKey(), q); const b=$('qBadge'); b.style.display=q.length?'inline':'none'; b.textContent=q.length; if($('p-home').classList.contains('on'))homeStats(); }
 let flushing = false;
 async function flush(){
-  if (flushing) return; flushing = true;
+  if(flushing||!canEdit()||cfg.needLogin&&!S.get('user',''))return; const owner=queueKey();flushing=true;
   try{
     let q = queue();
     for (const job of [...q]) {
-      if(!navigator.onLine) break;
+      if(!navigator.onLine || queueKey()!==owner || !S.get('user','')&&job.pin!==S.get('pin','')) break;
       try { await api({}, {...job, pin:S.get('pin','')}); q = queue().filter(x=>x.batch!==job.batch); setQueue(q);
             toast(`${job.items.length} request${job.items.length>1?'s':''} delivered to the office`); }
       catch(e){ setTimeout(flush, 20000); break; }        // try again in 20 s
@@ -605,11 +615,12 @@ async function flush(){
   } finally { flushing = false; if($('p-his').classList.contains('on')) renderQueue(); }
 }
 async function send(){
+  if(!canEdit())return toast('Read-only account');
   const it = items(); if(problems().length || !it.length) return;
   const name = (S.get('name','')||'').trim();
   if(!name){ toast('Write your name in Settings first'); go('set'); return; }
   if(it.length >= CONFIRM_FROM && !(await confirmBig(it))) return;
-  const job = { action:'submit', pin:S.get('pin',''), by:name, who:st.who, weight:st.weight,
+  const job = { action:'submit', pin:S.get('user','')?'':S.get('pin',''), by:name, who:st.who, weight:st.weight,
                 batch: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
                 items: it.map(x=>({villa:x.villa, type:x.type, floor:x.floor})) };
   // saved on the phone first (instant), then delivered in the background - nothing is lost on a weak network
@@ -694,8 +705,9 @@ function renderNotices(){
   if(!Array.isArray(vil?.currentC)&&url()!=='demo'){
     $('notices').innerHTML='<p class="empty">Checking current revisions. Refresh when connected.</p>';return;
   }
-  if(!activeC().length){ $('notices').innerHTML = '<div class="empty">No IRs with code C for you.</div>'; return; }
-  $('notices').innerHTML = (vil?.dcAt?updated(vil.dcAt):'') + activeC().map(n=>{
+  const warn=(noticeError||vilErr)?staleBar(noticeError||vilErr):'';
+  if(!activeC().length){ $('notices').innerHTML = warn+'<div class="empty">No IRs with code C for you.</div>'; return; }
+  $('notices').innerHTML = warn+(vil?.dcAt?updated(vil.dcAt):'') + activeC().map(n=>{
     let state = '';
     if (n.response === 'Resubmit') state = n.pc ? (/^created/i.test(n.pc) ? ['ok', n.pc] : ['err', n.pc]) : ['wait','Resubmit – waiting for PC'];
     else if (n.response) state = ['warn', 'Not ready'];
@@ -703,20 +715,22 @@ function renderNotices(){
       <div class="top"><b>Villa ${esc(n.villa)}</b>${state ? `<span class="st ${state[0]}">${esc(state[1])}</span>` : `<span class="st err">Code ${esc(n.code||'C')}</span>`}</div>
       <div class="ty">${workText(n.type, n.floor)}</div>
       <div class="meta">${esc(n.irno)}${n.comment?'<br>'+esc(n.comment):'<br>Awaiting returned PDF or comment review'}${n.response?`<br>${esc(n.response)} by ${esc(n.by||'')}`:''}</div>
-      ${n.response && n.response!=='Not ready' ? '' : `<div class="row" style="margin-top:12px">
+      ${!canEdit() || n.response && n.response!=='Not ready' ? '' : `<div class="row" style="margin-top:12px">
         <button class="btn" style="flex:1" onclick="answer('${esc(n.irno)}','Resubmit')">Resubmit</button>
         <button class="btn ghost" style="flex:1" onclick="answer('${esc(n.irno)}','Not ready')">${n.response?'Still not ready':'Not ready'}</button></div>`}
     </div>`; }).join('');
 }
+let noticeError='';
 async function loadNotices(manual){
+  const seq=++noticeSeq;
   if(!url()) return;
   try{
     const j = await api({action:'notices', pin:S.get('pin',''), by:(S.get('name','')||'').trim()});
-    notices = j.rows || []; S.set('notices', notices); renderNotices();
+    if(seq!==noticeSeq)return; noticeError="";if(vil&&Array.isArray(j.currentC))vil.currentC=j.currentC; notices = j.rows || []; S.set('notices', notices); renderNotices();
     if(manual) toast('Updated');
   }catch(e){
-    if (pinError(e)) { notices = []; S.set('notices', []); }
-    renderNotices(); $('notices').innerHTML = staleBar(e.message) + $('notices').innerHTML;
+    if(seq!==noticeSeq)return; noticeError=e.message;if (pinError(e)) { notices = []; S.set('notices', []); }
+    renderNotices();
     if(manual) toast(e.message);
   }
 }
@@ -1030,6 +1044,7 @@ function villaHtml(){
 }
 function wireVilla(box){
   if($('villaIR')) $('villaIR').onclick=()=>{
+    if(!canEdit())return toast('Read-only account');
     const n=cur.a.replace('/','');
     if(!villaInfo(n).type){toast('Check this villa number in Create');return}
     if(st.villas.length && !st.villas.includes(villaInfo(n).id) && !confirm('Add villa '+n+' to your current draft?'))return;
@@ -1040,8 +1055,9 @@ function wireVilla(box){
   $('vilGo').onclick = f; i.onkeydown = e=>{ if(e.key==='Enter') f(); }; i.onfocus = ()=>i.select();
 }
 async function loadVil(){
-  try{ const j = await api({action:'villas', pin:S.get('pin','')}); vil = j.data || null; vilErr = ''; S.set('vil', vil); }
-  catch(e){ vilErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message; if(pinError(e)){ vil = null; S.set('vil', null); } }
+  const seq=++villaSeq;
+  try{ const j = await api({action:'villas', pin:S.get('pin','')}); if(seq!==villaSeq)return; vil = j.data || null; vilErr = ''; S.set('vil', vil); }
+  catch(e){ if(seq!==villaSeq)return; vilErr = /unknown action/i.test(e.message) ? 'The office sheet is not updated for this page yet' : e.message; if(pinError(e)){ vil = null; S.set('vil', null); } }
   // an answer that arrives while a number is being typed never wipes it
   updateRuleViews();renderNotices();
   if((cur.v==='hub'||cur.v==='details') && onSub() && document.activeElement !== $('vilIn')) renderSub();
@@ -1138,7 +1154,7 @@ async function pushKeep(){                     // the phone may change its addre
   try{ if(!pushReady() || Notification.permission!=='granted' || !url() || url()==='demo') return;
     const sub = await (await worker()).pushManager.getSubscription(); if(sub && S.get('pushFor','') !== pushStamp(sub)) await pushSave(sub); }catch(e){}
 }
-if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e=>{ if(['c','news'].includes(e.data)) go(e.data); });
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e=>{ if(['c','news'].includes(e.data)) pushPage(e.data); });
 
 function askSheet(title, text, yes){
   return new Promise(res=>{
@@ -1152,6 +1168,7 @@ function askSheet(title, text, yes){
   });
 }
 async function answer(irno, response){
+  if(!canEdit())return toast('Read-only account');
   if(url()!=='demo'){
     await loadVil();
     if(vilErr || !activeC().some(n=>n.irno===irno)){
@@ -1168,30 +1185,90 @@ async function answer(irno, response){
 
 /* ---------------- sign-in: typed once, then this phone keeps a pass (never the password) ---------------- */
 const locked = () => url()!=='demo' && (cfg.needLogin ? !S.get('user','') : (!!cfg.needPin && !S.get('pin','')));
+let signingUp=false, requestedPage='', noticeSeq=0, villaSeq=0, authEpoch=0;
+function canEdit(){return S.get('role','')!=='Viewer'}
+function switchSignup(enable){
+ signingUp=Boolean(enable&&cfg.accessRequests);
+ $('regFields').hidden=!signingUp;
+ $('lPass').value='';$('lPass').type='password';$('login').querySelector('input[type=checkbox]').checked=false;
+ $('lPass').autocomplete=signingUp?'new-password':'current-password';
+ $('lTitle').textContent=signingUp?'Request an account':'Sign in to SouthMech';
+ $('lHelp').textContent=signingUp?'Use at least 12 characters for your password. An administrator must approve your request.':'Use your office account to sign in.';
+ $('lBtn').textContent=signingUp?'Request approval':'Sign in';
+ $('signup').textContent=signingUp?'Back to sign in':'Sign up';
+ $('lErr').textContent='';
+}
+async function accounts(){
+ const box=$('accountRequests');if(!box)return;
+ box.textContent='Loading…';
+ try{
+  const r=await api({}, {action:'pendingAccounts',pin:S.get('pin','')});
+  box.replaceChildren();
+  if(!r.rows.length)box.textContent='No pending accounts';
+  r.rows.forEach(item=>{
+   const div=document.createElement('div');div.className='card';
+   div.innerHTML='<b>'+esc(item.name)+'</b><p>'+esc(item.user)+'</p><select aria-label="Account role"><option>Viewer</option><option>Engineer</option><option>Manager</option><option value="Rejected">Reject request</option></select><button class="btn">Review</button>';
+   const btn=div.querySelector('button');
+   btn.onclick=async()=>{
+    const role=div.querySelector('select').value;
+    if(!await askSheet('Confirm account decision',esc(item.user)+' — '+role,'Confirm'))return;
+    btn.disabled=true;
+    try{await api({}, {action:'reviewAccount',user:item.user,role,pin:S.get('pin','')});await accounts()}
+    catch(e){toast(e.message);btn.disabled=false}
+   };box.append(div)
+  })
+ }catch(e){box.textContent=e.message}
+}
+async function sessionRole(){
+ if(!cfg.accessRequests||!S.get('user',''))return;
+ try{
+  const j=await api({}, {action:'session',pin:S.get('pin','')});
+  S.set('role',j.role);checkLogin();renderNotices();
+ }catch(e){if(S.get('user',''))toast(e.message)}
+}
+function pushPage(page){
+ requestedPage=page;
+ if(!cfg.needLogin||S.get('user','')){go(page);if(S.get('user',''))requestedPage=''}
+}
+async function refreshCodes(manual=false){
+ await Promise.all([loadVil(),loadNotices(false)]);
+ if(manual)toast(vilErr||noticeError||'Updated');
+}
+
+
 function askLogin(msg, canGoBack){ $('lErr').textContent = msg||''; $('lBack').style.display = canGoBack ? '' : 'none'; $('login').hidden = false; }
 function checkLogin(){
+  $('signup').hidden=!cfg.accessRequests;
   const u = S.get('user','');
-  if(cfg.needLogin && !u && url()!=='demo') askLogin(''); else if(!cfg.needLogin && $('lBack').style.display==='none') $('login').hidden = true;
+  if(cfg.needLogin && !u && url()!=='demo' && $('login').hidden) askLogin(''); else if(!cfg.needLogin && $('lBack').style.display==='none') $('login').hidden = true;
   $('signBox').innerHTML = u ? `<p style="margin:0 0 12px"><b>${esc(S.get('name',''))}</b><br><span class="small">Signed in as ${esc(u)}</span></p><button class="btn ghost" style="width:100%" onclick="signOut()">Sign out</button>`
     : `<p class="small" style="margin:0 0 12px">Sign in with the user name from the office.</p><button class="btn" style="width:100%" onclick="askLogin('',true)">Sign in</button>`;
   $('oldSet').style.display = u ? 'none' : '';
+  if(u && S.get('role','')){
+    const line=document.createElement('p');line.className='small';line.textContent='Role: '+S.get('role','');$('signBox').append(line)
+  }
+  if(u&&S.get('role','')==='Admin')$('signBox').insertAdjacentHTML('beforeend','<button class="btn wide" onclick="accounts()">Review sign-ups</button><div id="accountRequests"></div>');
 }
 async function signIn(){
   const b = $('lBtn'); if(b.disabled) return;
   b.disabled = true; b.textContent = 'Signing in…'; $('lErr').textContent = '';
   try{
+    if(signingUp){
+      await api({}, {action:'requestUser',user:$('lUser').value,pass:$('lPass').value,name:$('regName').value});
+      switchSignup(false);$('lErr').textContent='Request received. Wait for administrator approval.';return
+    }
     const j = await api({}, {action:'login', user:$('lUser').value, pass:$('lPass').value});
     if(S.get('name','') !== j.name) S.set('hist', null);
-    S.set('pin', j.pass); S.set('name', j.name); S.set('user', j.user);
+    authEpoch++; S.set('role',j.role||''); S.set('pin', j.pass); S.set('name', j.name); S.set('user', j.user);
     $('lPass').value = ''; $('login').hidden = true; fillSettings(); checkLogin(); nativeSync(); pushKeep();
-    toast('Welcome ' + j.name); homeRefresh = 0; loadNotices(false); loadNews(); flush(); go('home');
+    toast('Welcome ' + j.name); homeRefresh = 0; loadNotices(false); loadNews(); flush(); go(requestedPage||'home');requestedPage='';
   }catch(e){ $('lErr').textContent = e.message; }
-  finally{ b.disabled = false; b.textContent = 'Sign in'; }
+  finally{ b.disabled = false; b.textContent = signingUp?'Request approval':'Sign in'; }
 }
 function signOut(msg){
-  ['pin','user'].forEach(k=>S.set(k,'')); ['hist','vil','proj','prog','open','map'].forEach(k=>S.set(k,null)); S.set('news',[]); S.set('notices',[]);
+  authEpoch++;noticeSeq++;villaSeq++;requestedPage='';['pin','user','role','name'].forEach(k=>S.set(k,'')); ['hist','vil','proj','prog','open','map'].forEach(k=>S.set(k,null)); S.set('news',[]); S.set('notices',[]);
   vil = proj = prog = openWork = siteMap = null; notices = []; news = [];
-  nativeSync(); fillSettings(); renderNotices(); checkLogin(); go('home'); if(cfg.needLogin) askLogin(msg||'');
+  if($('drawingDialog').open)closeDrawings(); $('lPass').value='';$('regName').value='';$('lUser').value='';switchSignup(false);nativeSync(); fillSettings(); renderNotices(); checkLogin(); go('home'); if(cfg.needLogin) askLogin(msg||'');
 }
 /* ---------------- settings ---------------- */
 function fillSettings(){ $('sName').value=S.get('name',''); $('sUrl').value=url(); $('sPin').value=S.get('pin',''); }
@@ -1467,14 +1544,14 @@ window.addEventListener('online',()=>{if($('p-home').classList.contains('on'))re
 applyOpenRules(); buildUI(); fillSettings(); applyCfg(); renderVillas(); setQueue(queue()); net(); loadConfig(false);
 renderNotices(); loadNotices(false); nativeSync(); pushKeep(); newsBadge(); loadNews(); setInterval(()=>{ if(navigator.onLine && !document.hidden) loadNews(); }, 300000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadNews(); });
-if(['#c','#news'].includes(location.hash)){ const h = location.hash.slice(1); history.replaceState(null,'',location.pathname); go(h); }
-setInterval(()=>{ if(navigator.onLine){ loadNotices(false); flush(); } }, 60000);
-document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadNotices(false); });
+if(['#c','#news'].includes(location.hash)){ const h = location.hash.slice(1); history.replaceState(null,'',location.pathname); pushPage(h); }
+setInterval(()=>{ if(navigator.onLine){ if($('p-c').classList.contains('on'))refreshCodes();else loadNotices(false); flush(); } }, 60000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){if($('p-c').classList.contains('on'))refreshCodes();else loadNotices(false);} });
 </script>
 
 <script>
 /* web version: the app page is kept on the phone so it opens even without internet */
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+if (!window.Android && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
